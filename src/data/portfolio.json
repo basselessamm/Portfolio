@@ -82,7 +82,7 @@
   "projects": [
     {
       "id": "big-gym",
-      "title": "Big GYM — Gym Management System",
+      "title": "Big GYM: Gym Management System",
       "role": "Developer (PHP / MySQL)",
       "category": "core",
       "categoryLabel": "Live product",
@@ -105,7 +105,7 @@
     },
     {
       "id": "rezq-elbanat",
-      "title": "Rezq Elbanat — Installment Shop System",
+      "title": "Rezq Elbanat: Installment Shop System",
       "role": "Developer (TypeScript / Cloudflare)",
       "category": "core",
       "categoryLabel": "Live client app",
@@ -129,7 +129,7 @@
     },
     {
       "id": "kba-store",
-      "title": "KBA — Online Clothing Store",
+      "title": "KBA: Online Clothing Store",
       "role": "Developer (Laravel)",
       "category": "core",
       "categoryLabel": "Live store",
@@ -151,7 +151,7 @@
     },
     {
       "id": "proj-2",
-      "title": "DineSync — Restaurant POS",
+      "title": "DineSync: Restaurant POS",
       "role": "Systems & Backend Architect",
       "category": "core",
       "categoryLabel": "Core Back-End (Laravel 12 / Local-First)",
@@ -177,7 +177,7 @@
     },
     {
       "id": "proj-3",
-      "title": "GYM-SAAS — Multi-Tenant Gym Platform",
+      "title": "GYM-SAAS: Multi-Tenant Gym Platform",
       "role": "Full Stack Developer",
       "category": "core",
       "categoryLabel": "Core Back-End (PHP / Laravel)",
@@ -261,7 +261,7 @@
     },
     {
       "id": "proj-roadbook",
-      "title": "RoadBook — 360° Car Showroom",
+      "title": "RoadBook: 360° Car Showroom",
       "role": "Frontend Developer",
       "category": "secondary",
       "categoryLabel": "Frontend / Interactive",
@@ -285,7 +285,7 @@
     },
     {
       "id": "proj-6",
-      "title": "Athr (أَثَر) — Habits & Quran App",
+      "title": "Athr (أَثَر): Habits & Quran App",
       "role": "Mobile Developer",
       "category": "secondary",
       "categoryLabel": "Mobile (Flutter)",

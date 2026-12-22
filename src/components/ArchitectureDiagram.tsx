@@ -72,7 +72,7 @@ function LiveProductDiagram({ title, stack }: { title: string; stack: string[] }
         </text>
 
         <text x="44" y="86" fill="var(--text-primary)" fontSize="12" fontWeight="bold">
-          {title.split("—")[0].trim().slice(0, 28)}
+          {title.split(":")[0].trim().slice(0, 24)}
         </text>
 
         {stack.slice(0, 6).map((item, i) => (

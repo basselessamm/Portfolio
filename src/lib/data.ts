@@ -119,7 +119,7 @@ export const SKILLS: SkillsData = {
 export const PROJECTS: Project[] = [
   {
     id: "big-gym",
-    title: "Big GYM — Gym Management System",
+    title: "Big GYM: Gym Management System",
     role: "Developer (PHP / MySQL)",
     category: "core",
     categoryLabel: "Live product",
@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "rezq-elbanat",
-    title: "Rezq Elbanat — Installment Shop System",
+    title: "Rezq Elbanat: Installment Shop System",
     role: "Developer (TypeScript / Cloudflare)",
     category: "core",
     categoryLabel: "Live client app",
@@ -159,7 +159,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "kba-store",
-    title: "KBA — Online Clothing Store",
+    title: "KBA: Online Clothing Store",
     role: "Developer (Laravel)",
     category: "core",
     categoryLabel: "Live store",
@@ -179,7 +179,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "proj-2",
-    title: "DineSync — Restaurant POS",
+    title: "DineSync: Restaurant POS",
     role: "Systems & Backend Architect",
     category: "core",
     categoryLabel: "Core Back-End (Laravel 12 / Local-First)",
@@ -199,7 +199,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "proj-3",
-    title: "GYM-SAAS — Multi-Tenant Gym Platform",
+    title: "GYM-SAAS: Multi-Tenant Gym Platform",
     role: "Full Stack Developer",
     category: "core",
     categoryLabel: "Core Back-End (PHP / Laravel)",
@@ -271,7 +271,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "proj-roadbook",
-    title: "RoadBook — 360° Car Showroom",
+    title: "RoadBook: 360° Car Showroom",
     role: "Frontend Developer",
     category: "secondary",
     categoryLabel: "Frontend / Interactive",
@@ -292,7 +292,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "proj-6",
-    title: "Athr (أَثَر) — Habits & Quran App",
+    title: "Athr (أَثَر): Habits & Quran App",
     role: "Mobile Developer",
     category: "secondary",
     categoryLabel: "Mobile (Flutter)",
