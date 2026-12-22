@@ -7,7 +7,7 @@ export default function ArchitectureDiagram({
   project,
 }: {
   projectIndex: number;
-  project?: { id?: string; title?: string };
+  project?: { id?: string; title?: string; stack?: string[] };
 }) {
   const identifier = `${project?.id || ""} ${project?.title || ""}`.toLowerCase();
 
@@ -16,6 +16,14 @@ export default function ArchitectureDiagram({
   }
   if (identifier.includes("roadbook")) {
     return <RoadbookDiagram />;
+  }
+  if (
+    identifier.includes("big-gym") ||
+    identifier.includes("big gym") ||
+    identifier.includes("rezq") ||
+    identifier.includes("kba")
+  ) {
+    return <LiveProductDiagram title={project?.title || ""} stack={project?.stack || []} />;
   }
 
   switch (projectIndex % 10) {
@@ -42,6 +50,49 @@ export default function ArchitectureDiagram({
     default:
       return <EcommerceDiagram />;
   }
+}
+
+
+// ---------------------------------------------------------
+// Live products: the stack they actually run on
+// ---------------------------------------------------------
+function LiveProductDiagram({ title, stack }: { title: string; stack: string[] }) {
+  return (
+    <div className="w-full h-full relative flex items-center justify-center p-2">
+      <svg viewBox="0 0 400 400" className="w-full h-full font-mono text-[10px] select-none">
+        <rect x="25" y="25" width="350" height="350" fill="var(--surface-1)" stroke="var(--border)" strokeWidth="1.5" rx="16" />
+
+        <text x="44" y="52" fill="var(--accent)" fontSize="10" fontWeight="bold" letterSpacing="1">
+          RUNNING IN PRODUCTION
+        </text>
+
+        <circle cx="352" cy="48" r="5" fill="#10b981" />
+        <text x="343" y="52" fill="#10b981" fontSize="8" textAnchor="end">
+          LIVE
+        </text>
+
+        <text x="44" y="86" fill="var(--text-primary)" fontSize="12" fontWeight="bold">
+          {title.split("—")[0].trim().slice(0, 28)}
+        </text>
+
+        {stack.slice(0, 6).map((item, i) => (
+          <g key={item} transform={`translate(44, ${110 + i * 34})`}>
+            <rect width="312" height="26" rx="6" fill="var(--surface-2)" stroke="var(--border)" />
+            <text x="12" y="17" fill="var(--text-secondary)" fontSize="9.5">
+              {item}
+            </text>
+            <text x="298" y="17" fill="var(--text-tertiary)" fontSize="8" textAnchor="end">
+              L.{i + 1}
+            </text>
+          </g>
+        ))}
+
+        <text x="200" y="352" fill="var(--text-tertiary)" fontSize="8" textAnchor="middle">
+          The live screen is on the left
+        </text>
+      </svg>
+    </div>
+  );
 }
 
 // ---------------------------------------------------------

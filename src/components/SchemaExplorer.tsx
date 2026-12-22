@@ -31,7 +31,7 @@ const TABLES: SchemaTable[] = [
       { name: "status", type: "ENUM('active','suspended')", constraint: "INDEX" },
       { name: "created_at", type: "TIMESTAMP" },
     ],
-    indexInfo: "Composite Index: idx_role_status (role_id, status) for 0.4ms RBAC filtering",
+    indexInfo: "Composite index idx_role_status (role_id, status) for role and status lookups",
   },
   {
     id: "roles",
@@ -74,7 +74,7 @@ const TABLES: SchemaTable[] = [
       { name: "hash_checksum", type: "CHAR(64)" },
       { name: "created_at", type: "TIMESTAMP", constraint: "INDEX" },
     ],
-    indexInfo: "Optimized append-only schema: sub-millisecond atomic inserts via PDO",
+    indexInfo: "Append-only: a correction is a new row, so the history stays readable",
   },
 ];
 
@@ -92,13 +92,13 @@ export default function SchemaExplorer() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-2">
-              Deep Technical Mastery //
+              Data & Domain Design
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
               Relational Schemas & Clean Core
             </h2>
             <p className="mt-3 text-sm text-[var(--text-secondary)] max-w-xl leading-relaxed">
-              Real architectural blueprints: strictly typed relational database schemas, zero-framework domain isolation, and high-throughput query optimization.
+              Tables from the e-commerce build, with the constraints and indexes that keep the queries fast.
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export default function SchemaExplorer() {
                 <span className="text-[var(--accent)] font-bold block mb-1">Database Principles:</span>
                 • 3NF normalized structures<br />
                 • Explicit FK cascading rules<br />
-                • Zero N+1 query patterns
+                • Queries written so lists do not fan out into N+1
               </div>
             </div>
 
@@ -235,7 +235,7 @@ export default function SchemaExplorer() {
                 </span>
               </div>
               <div className="overflow-x-auto scrollbar-none -mx-2 px-2 sm:mx-0 sm:px-0">
-                <table className="w-full text-left font-mono text-xs">
+                <table className="w-full min-w-[560px] text-left font-mono text-xs">
                   <thead>
                     <tr className="text-[var(--text-tertiary)] border-b border-[var(--border)] uppercase text-[10px] tracking-wider">
                       <th className="pb-3 font-semibold">Column Name</th>
@@ -247,10 +247,10 @@ export default function SchemaExplorer() {
                   <tbody className="divide-y divide-[var(--border)]">
                     {selectedTable.fields.map((field) => (
                       <tr key={field.name} className="hover:bg-[var(--surface-3)]/50 transition-colors">
-                        <td className="py-3 font-semibold text-[var(--text-primary)]">
+                        <td className="py-3 pr-4 font-semibold text-[var(--text-primary)] whitespace-nowrap">
                           {field.name}
                         </td>
-                        <td className="py-3 text-[var(--accent-cyan)]">
+                        <td className="py-3 pr-4 text-[var(--accent-cyan)] whitespace-nowrap">
                           {field.type}
                         </td>
                         <td className="py-3">
@@ -270,7 +270,7 @@ export default function SchemaExplorer() {
                             <span className="text-[var(--text-tertiary)]/40">—</span>
                           )}
                         </td>
-                        <td className="py-3 text-[var(--text-tertiary)]">
+                        <td className="py-3 pr-4 text-[var(--text-tertiary)] whitespace-nowrap">
                           {field.ref ? (
                             <span className="text-purple-400 underline decoration-dotted">
                               {field.ref}
@@ -289,7 +289,7 @@ export default function SchemaExplorer() {
               <div className="mt-6 p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full bg-[var(--accent)] mt-1.5 shrink-0" />
                 <div className="text-xs font-mono">
-                  <span className="text-[var(--text-primary)] font-bold">Query Optimization Strategy:</span>
+                  <span className="text-[var(--text-primary)] font-bold">Why it is indexed this way:</span>
                   <p className="text-[var(--text-secondary)] mt-0.5">
                     {selectedTable.indexInfo}
                   </p>

@@ -52,13 +52,13 @@ export default function ContactSection({ identity = DEFAULT_IDENTITY }: { identi
           className="mb-16"
         >
           <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-3">
-            Initiate Contact //
+            Contact
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            Let&apos;s Build Resilient Systems
+            Let&apos;s build something.
           </h2>
           <p className="mt-4 text-[var(--text-secondary)] max-w-lg leading-relaxed text-sm">
-            Available for high-impact full-time engineering roles, backend architecture consulting, and scalable platform initiatives.
+            Open to full-time backend roles and freelance work. Tell me what you need and I will reply with what it takes and what it costs.
           </p>
         </motion.div>
 
@@ -137,12 +137,12 @@ export default function ContactSection({ identity = DEFAULT_IDENTITY }: { identi
             className="lg:col-span-7 border border-[var(--border)] p-5 sm:p-8 rounded-2xl bg-[var(--surface-1)] backdrop-blur-xl shadow-2xl"
           >
             <h3 className="text-base sm:text-lg font-mono font-bold mb-5 sm:mb-6 text-[var(--text-primary)]">
-              TRANSMIT MESSAGE //
+              Send a message
             </h3>
 
             {status === "success" ? (
               <div className="p-6 border border-[var(--accent)]/30 bg-[var(--accent)]/10 rounded-xl text-[var(--accent)]">
-                <h4 className="font-bold text-base mb-2">Message Transmitted Successfully!</h4>
+                <h4 className="font-bold text-base mb-2">Message sent.</h4>
                 <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
                   Thank you for reaching out. Your message has been logged and I will review and reply shortly.
                 </p>
@@ -171,7 +171,7 @@ export default function ContactSection({ identity = DEFAULT_IDENTITY }: { identi
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Alex Miller"
+                      placeholder="Your name"
                       className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors"
                     />
                   </div>
@@ -184,7 +184,7 @@ export default function ContactSection({ identity = DEFAULT_IDENTITY }: { identi
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="alex@company.com"
+                      placeholder="you@example.com"
                       className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors"
                     />
                   </div>
@@ -192,28 +192,28 @@ export default function ContactSection({ identity = DEFAULT_IDENTITY }: { identi
 
                 <div>
                   <label className="block text-[10px] font-mono text-[var(--text-tertiary)] uppercase tracking-wider mb-2">
-                    Subject //
+                    Subject
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Engineering Role / Project Architecture Inquiry"
+                    placeholder="What is this about?"
                     className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors"
                   />
                 </div>
 
                 <div>
                   <label className="block text-[10px] font-mono text-[var(--text-tertiary)] uppercase tracking-wider mb-2">
-                    Message Payload *
+                    Message *
                   </label>
                   <textarea
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Describe the opportunity, platform requirements, or technical challenges..."
+                    placeholder="A few lines about the work."
                     className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors resize-none"
                   />
                 </div>
@@ -224,7 +224,7 @@ export default function ContactSection({ identity = DEFAULT_IDENTITY }: { identi
                   style={{ touchAction: "manipulation" }}
                   className="w-full py-3.5 px-6 rounded-xl bg-[var(--accent)] text-[#080a0f] font-mono font-bold text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all duration-200 disabled:opacity-50 cursor-pointer shadow-md"
                 >
-                  {status === "submitting" ? "Transmitting..." : "Send Message →"}
+                  {status === "submitting" ? "Sending..." : "Send message →"}
                 </button>
               </form>
             )}

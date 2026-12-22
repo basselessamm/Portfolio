@@ -20,13 +20,13 @@ export default function ProjectsSection({ projects = DEFAULT_PROJECTS }: { proje
       <div className="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-3">
-            Architecture & Engineering Showcase //
+            Projects
           </span>
           <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--text-primary)]">
             Selected Systems
           </h2>
           <p className="mt-4 text-sm text-[var(--text-secondary)] max-w-xl leading-relaxed">
-            Primary focus on high-performance PHP & Laravel back-end architectures, strictly enforcing Clean Architecture & Domain-Driven Design, alongside secondary exploratory tracks.
+            The first three are live and in use. The rest are code, with the diagram on the right showing how each one is put together.
           </p>
         </div>
 
@@ -98,10 +98,10 @@ function ProjectCard({ project, idx, total }: { project: Project; idx: number; t
       {/* Mobile Flow Card (< lg) & Desktop Sticky Scrollytelling Card (>= lg) */}
       <motion.div
         style={{ zIndex: idx }}
-        className="relative lg:sticky lg:top-0 w-full mb-8 sm:mb-12 lg:mb-0 lg:h-[100vh] lg:flex lg:items-center lg:justify-center lg:py-8 lg:px-6"
+        className="relative lg:sticky lg:top-[92px] w-full mb-8 sm:mb-12 lg:mb-0 lg:h-[calc(100vh_-_100px)] lg:flex lg:items-center lg:justify-center lg:py-4 lg:px-6"
       >
         <div
-          className={`w-full bg-[var(--surface-1)] border rounded-2xl sm:rounded-3xl shadow-xl lg:shadow-2xl backdrop-blur-xl lg:absolute lg:inset-4 md:lg:inset-8 lg:overflow-hidden ${
+          className={`w-full lg:w-auto bg-[var(--surface-1)] border rounded-2xl sm:rounded-3xl shadow-xl lg:shadow-2xl backdrop-blur-xl lg:absolute lg:inset-x-4 lg:top-0 lg:bottom-0 lg:overflow-hidden ${
             isSecondary
               ? "border-cyan-500/25 shadow-[0_20px_50px_rgba(0,217,245,0.08)]"
               : "border-[var(--border)] hover:border-[var(--accent)]/40 shadow-[var(--card-shadow)]"
@@ -165,51 +165,46 @@ function ProjectCard({ project, idx, total }: { project: Project; idx: number; t
             }`}>
               <div className="flex flex-col justify-between pb-4 lg:pb-8">
                 <div className="space-y-5 sm:space-y-6">
-                  <div>
-                    <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                      {project.title}
-                    </h3>
-                  </div>
+                  {project.image && (
+                    <figure className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt || project.title}
+                        loading="lazy"
+                        className="block w-full h-auto"
+                      />
+                    </figure>
+                  )}
 
-                  <div>
-                    <span className="text-[10px] font-mono tracking-widest uppercase text-[var(--accent)] block mb-1">
-                      The Problem / Challenge //
-                    </span>
-                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                      {project.problem}
-                    </p>
-                  </div>
+                  <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                    {project.title}
+                  </h3>
 
-                  <div>
-                    <span className="text-[10px] font-mono tracking-widest uppercase text-[var(--accent-cyan)] block mb-1">
-                      The Architecture & Solution //
-                    </span>
-                    <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
-                      {project.solution}
-                    </p>
-                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {project.problem}
+                  </p>
 
-                  <div>
-                    <span className="text-[10px] font-mono tracking-widest uppercase text-[var(--text-tertiary)] block mb-2">
-                      Key Architectural Decisions //
-                    </span>
-                    <ul className="space-y-2">
-                      {project.keyDecisions.map((decision, i) => (
-                        <li
-                          key={i}
-                          className="text-xs text-[var(--text-secondary)] pl-3 border-l-2 border-[var(--accent)]/40 flex items-start gap-2"
-                        >
-                          <span>{decision}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
+                    {project.solution}
+                  </p>
+
+                  <ul className="space-y-2">
+                    {project.keyDecisions.map((decision, i) => (
+                      <li
+                        key={i}
+                        className="text-xs text-[var(--text-secondary)] pl-3 border-l-2 border-[var(--accent)]/40 flex items-start gap-2"
+                      >
+                        <span>{decision}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="pt-6 border-t border-[var(--border)] mt-6 space-y-4">
                   <div>
                     <span className="text-[10px] font-mono tracking-widest uppercase text-[var(--text-tertiary)] block mb-2">
-                      Ecosystem & Technologies //
+                      Stack
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {project.stack.map((tech) => (
@@ -228,7 +223,7 @@ function ProjectCard({ project, idx, total }: { project: Project; idx: number; t
                   </div>
 
                   {/* External Project Links (GitHub & Live Demo) */}
-                  {(project.githubUrl || project.liveUrl) && (
+                  {(project.githubUrl || project.liveUrl || project.privateSource) && (
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       {project.githubUrl && (
                         <a
@@ -244,6 +239,12 @@ function ProjectCard({ project, idx, total }: { project: Project; idx: number; t
                         </a>
                       )}
 
+                      {project.privateSource && !project.githubUrl && (
+                        <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-tertiary)]">
+                          Private source
+                        </span>
+                      )}
+
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
@@ -252,7 +253,7 @@ function ProjectCard({ project, idx, total }: { project: Project; idx: number; t
                           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-bold border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400 transition-all shadow-sm shadow-cyan-500/10"
                         >
                           <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                          <span>Live Demo ↗</span>
+                          <span>Live site ↗</span>
                         </a>
                       )}
                     </div>

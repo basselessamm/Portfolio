@@ -11,33 +11,29 @@
     "location": "Cairo, Egypt"
   },
   "intro": {
-    "headline": "I architect the systems behind the interface.",
-    "subline": "Full Stack Developer specializing in Back-End Architecture (PHP, Laravel, Clean Architecture, DDD). Experienced in building high-performance APIs and scalable database systems, alongside secondary exploratory work in Mobile & Cross-Platform apps."
+    "headline": "I build the systems behind the interface.",
+    "subline": "PHP and Laravel developer in Egypt. I build web apps that real businesses run on: a gym system I sell to gyms, a shop's installment ledger, a clothing store. Laravel and MySQL mostly, with React or Vue where a screen needs it."
   },
   "philosophy": {
     "headlineWords": [
-      "I",
-      "DON'T",
+      "GOOD",
+      "CODE",
+      "IS",
+      "BORING.",
+      "IT",
       "JUST",
-      "WRITE",
-      "CODE.",
-      "I",
-      "ENGINEER",
-      "SYSTEMS",
-      "THAT",
-      "SURVIVE",
-      "SCALE."
+      "WORKS."
     ],
     "cards": [
       {
         "title": "Domain-Driven Design",
-        "quote": "\"The logic lives independently of the framework.\"",
-        "description": "Frameworks change. Databases migrate. UI trends fade. True architecture means insulating the core business logic from external volatility. I build systems where the domain rules supreme, untouched by the noise of the delivery mechanism."
+        "quote": "\"The business rules live in plain classes, not in the framework.\"",
+        "description": "Orders, payments and stock rules are written once, in plain PHP, and the framework only calls them. When the framework is upgraded or the database changes, the rules stay put and the tests still run."
       },
       {
         "title": "Clean Architecture & SOLID",
-        "quote": "\"Rigidity is the enemy of scale.\"",
-        "description": "Every class has a single reason to change. Every dependency points inward. I don't build features just to ship them fast; I engineer them to be dismantled, extended, and tested without breaking the ecosystem."
+        "quote": "\"Each class has one reason to change.\"",
+        "description": "Controllers do one job, business logic does not import Laravel, and dependencies point one way. It takes a bit longer to write and saves days when a feature has to change six months later."
       }
     ]
   },
@@ -47,11 +43,11 @@
       "JavaScript",
       "TypeScript",
       "SQL",
-      "Dart (Secondary)"
+      "Dart"
     ],
     "backend": [
       "Laravel",
-      "RESTful APIs",
+      "REST APIs",
       "MVC",
       "DDD",
       "Clean Architecture",
@@ -60,55 +56,105 @@
     "frontend": [
       "Vue.js",
       "Angular",
+      "React",
       "Tailwind CSS",
       "Bootstrap",
       "HTML/CSS"
     ],
     "databases": [
       "MySQL",
-      "SQLite"
+      "SQLite",
+      "D1"
     ],
     "devops": [
       "Docker",
       "Git",
-      "GitHub"
+      "GitHub",
+      "Cloudflare"
     ],
     "other": [
       "RBAC",
       "Web Security",
-      "Performance Optimization",
-      "OOP"
+      "OOP",
+      "PHPUnit"
     ]
   },
   "projects": [
     {
-      "id": "proj-1",
-      "title": "Premium E-Commerce Platform",
-      "role": "Full Stack Developer",
+      "id": "big-gym",
+      "title": "Big GYM — Gym Management System",
+      "role": "Developer (PHP / MySQL)",
       "category": "core",
-      "categoryLabel": "Core Back-End (PHP / Laravel)",
+      "categoryLabel": "Live product",
+      "stack": [
+        "PHP",
+        "MySQL",
+        "Bootstrap",
+        "JavaScript"
+      ],
+      "problem": "A gym system I built and sell to gyms in Egypt. The front desk uses it to check members in, sell and renew subscriptions and take payments at the till; the owner uses it to see revenue, debts and attendance. It runs at biggym.site.je.",
+      "solution": "Money and attendance have to stay correct with two or three people working the desk at once. Renewals, installments, shift handover and the daily cash count all touch the same member and the same till, so the write paths are locked and every change is logged against the staff member who made it.",
+      "keyDecisions": [
+        "Subscription, installment and till payments all post to one ledger, so the day's total always matches the till",
+        "Shift handover reconciles expected cash against counted cash before the next shift can open",
+        "Demo accounts so a gym can walk every screen before buying"
+      ],
+      "image": "/shots/biggym.webp",
+      "imageAlt": "Big GYM admin dashboard on the live site",
+      "liveUrl": "https://biggym.site.je"
+    },
+    {
+      "id": "rezq-elbanat",
+      "title": "Rezq Elbanat — Installment Shop System",
+      "role": "Developer (TypeScript / Cloudflare)",
+      "category": "core",
+      "categoryLabel": "Live client app",
+      "stack": [
+        "TypeScript",
+        "Hono",
+        "Cloudflare Workers",
+        "D1",
+        "PWA"
+      ],
+      "problem": "A phone shop sells devices on installment and kept the whole ledger in a paper notebook. This replaces it: stock by IMEI, contracts, monthly payments, and an account statement the owner can print or send on WhatsApp. Live at rezq-elbanat.pages.dev.",
+      "solution": "The statement had to match the notebook month by month, including customers who pay less one month and make it up the next. Payments are also recorded in the shop when the connection drops, so the app queues them and sends each one once when it is back.",
+      "keyDecisions": [
+        "One owner account: the shop worker cannot see capital or profit",
+        "Offline queue with one-time keys, so a retried payment never lands twice",
+        "Statement per customer, built to print and to send as an image"
+      ],
+      "image": "/shots/rezq.webp",
+      "imageAlt": "Rezq Elbanat sign-in screen",
+      "liveUrl": "https://rezq-elbanat.pages.dev"
+    },
+    {
+      "id": "kba-store",
+      "title": "KBA — Online Clothing Store",
+      "role": "Developer (Laravel)",
+      "category": "core",
+      "categoryLabel": "Live store",
       "stack": [
         "Laravel",
-        "Tailwind CSS",
         "MySQL",
-        "DDD",
-        "Clean Architecture"
+        "Tailwind CSS"
       ],
-      "problem": "Build a scalable e-commerce backend that supports multiple authorization levels and dynamic configuration without code changes.",
-      "solution": "Engineered a DDD & Clean Architecture backend with a 4-level RBAC system (User, Employee, Admin, Super Admin) and a dynamic settings engine controllable from the admin panel.",
+      "problem": "An online store for a women's clothing shop: categories, sizes and a size guide, cash-on-delivery checkout, and an admin panel where the owner adds products and follows orders. Live at kbafashion.rf.gd.",
+      "solution": "Most customers browse on a phone, so the product page, cart and checkout were built and tested there first. The photos carry the design, which meant keeping the type and the controls small and out of their way.",
       "keyDecisions": [
-        "Strict separation of concerns via Clean Architecture layers",
-        "Role-Based Access Control with 4 authorization tiers",
-        "Dynamic backend settings logic for runtime configuration",
-        "SOLID principles enforced across all service layers"
-      ]
+        "Cash on delivery only, with the order confirmed by phone",
+        "Sizes and measurements on the product page, not buried in a separate guide",
+        "The owner adds products and changes stock without touching code"
+      ],
+      "image": "/shots/kba.webp",
+      "imageAlt": "KBA storefront home page",
+      "liveUrl": "https://kbafashion.rf.gd"
     },
     {
       "id": "proj-2",
-      "title": "DineSync — Local Restaurant OS (POS, Waiter PWA & KDS)",
+      "title": "DineSync — Restaurant POS",
       "role": "Systems & Backend Architect",
       "category": "core",
-      "categoryLabel": "Core Back-End (Laravel 12 / Local-First Systems)",
+      "categoryLabel": "Core Back-End (Laravel 12 / Local-First)",
       "stack": [
         "Laravel 12",
         "MySQL",
@@ -116,23 +162,22 @@
         "Laravel Reverb",
         "IndexedDB",
         "Outbox Pattern",
-        "Idempotency Keys",
         "QZ Tray"
       ],
-      "problem": "In high-volume restaurant operations, external internet dependency risks complete shutdown, duplicate payments on unstable Wi-Fi, and lost kitchen tickets. The challenge: architect a 100% LAN-contained restaurant OS with sub-millisecond local latency, guaranteed offline-first resilience, and zero duplicate transactions.",
-      "solution": "Architected an enterprise local POS ecosystem on Laravel 12, MySQL, and Inertia.js. Engineered an offline-first Outbox Pattern with client-side IndexedDB and UUID idempotency keys to guarantee zero lost orders, a strict server-enforced Order & Item State Machine with concurrency locking, private Laravel Reverb WebSockets for real-time station ticket routing (Kitchen, Bar, Grill) with automatic state reconciliation on reconnect, decoupled hardware thermal receipt printing via QZ Tray bridge, and an auditable Cashier Shift ledger.",
+      "problem": "A till, a waiter app on phones and kitchen screens for a restaurant, all running on the restaurant's own network with no internet needed. Orders taken during a Wi-Fi drop are kept on the phone and sent when it comes back.",
+      "solution": "The hard part is never losing or duplicating an order. Each order is written to the phone first and sent through an outbox with an idempotency key, so a retry cannot create a second bill. Order and item states move through a locked server-side state machine, and tickets go to the kitchen, bar and grill screens over a local WebSocket that resyncs when a screen reconnects.",
       "keyDecisions": [
-        "Offline-First Outbox Pattern: Waiter PWA writes orders to client IndexedDB first, dispatching via Outbox queue with idempotent UUIDs to eliminate network drops",
-        "Authoritative Server State Machine: Multi-tier state transitions (Order & Item levels) with DB row locking to eliminate race conditions",
-        "Local Reverb Realtime Engine: LAN WebSocket broadcast routing tickets directly to dedicated kitchen station screens without external internet",
-        "Decoupled Hardware Printing: QZ Tray thermal print failures flag records for instant reprint without aborting or rolling back settled financial transactions",
-        "Comprehensive Financial Audit Log: Shift management with opening/expected/actual cash reconciliation, recording every void, discount, and refund mutation"
+        "Waiter app writes to IndexedDB first, then dispatches through an outbox with UUID idempotency keys",
+        "Order and item transitions enforced in one server-side state machine with row locking",
+        "Local Reverb WebSocket routes tickets to kitchen, bar and grill without external internet",
+        "Thermal printing through QZ Tray, and a failed print flags the ticket for reprint without rolling back a settled payment",
+        "Cashier shifts with opening, expected and actual cash, and every void, discount and refund recorded"
       ],
-      "githubUrl": "https://github.com/basselessamm/DineSync"
+      "privateSource": true
     },
     {
       "id": "proj-3",
-      "title": "GYM-SAAS Management Platform",
+      "title": "GYM-SAAS — Multi-Tenant Gym Platform",
       "role": "Full Stack Developer",
       "category": "core",
       "categoryLabel": "Core Back-End (PHP / Laravel)",
@@ -142,154 +187,157 @@
         "MySQL",
         "Bootstrap"
       ],
-      "problem": "Manage gym members, multi-tier subscriptions, payroll processing, and member attendance in a unified SaaS architecture.",
-      "solution": "Developed a complete SaaS management platform with member tracking, subscription lifecycle management, automated payroll, and attendance auditing.",
+      "problem": "One Laravel install that runs several gyms, each with its own members, subscriptions, staff and payroll.",
+      "solution": "Keeping the gyms apart is the whole problem: every query has to be scoped to the gym it belongs to, including reports and payroll runs, without repeating that condition in every controller.",
       "keyDecisions": [
-        "Modular CRUD operations with custom validation layers",
-        "Payroll and attendance tracking with audit trails",
-        "Data integrity enforcement at the relational schema level"
+        "Tenant scope applied at the model layer instead of by hand in each controller",
+        "Payroll and attendance runs kept per gym, with an audit trail",
+        "Shared schema with tenant keys, backed by foreign keys so a row cannot point at another gym"
       ],
-      "githubUrl": "https://github.com/basselessamm/project"
+      "privateSource": true
+    },
+    {
+      "id": "proj-1",
+      "title": "E-Commerce Platform",
+      "role": "Full Stack Developer",
+      "category": "core",
+      "categoryLabel": "Core Back-End (PHP / Laravel)",
+      "stack": [
+        "Laravel",
+        "MySQL",
+        "Tailwind CSS",
+        "DDD"
+      ],
+      "problem": "A store backend with four levels of access (customer, employee, admin, super admin) and settings the admin can change without a deploy.",
+      "solution": "The domain is kept apart from Laravel: order and pricing rules live in plain PHP classes and the framework only wires them up. That is what makes the checkout rules testable and the settings changeable while the site is running.",
+      "keyDecisions": [
+        "Order and pricing rules in plain PHP, outside the framework",
+        "Four access levels checked in one place, not per screen",
+        "Settings stored in the database and read at runtime, so no redeploy to change a rule"
+      ],
+      "privateSource": true
     },
     {
       "id": "proj-4",
-      "title": "PHP Secure Authentication Engine",
-      "role": "Back-End Security Developer",
+      "title": "PHP Authentication & User Management",
+      "role": "Back-End Developer",
       "category": "core",
-      "categoryLabel": "Core Back-End (PHP / Laravel)",
+      "categoryLabel": "Core Back-End (Native PHP)",
       "stack": [
         "Native PHP",
         "MySQL",
         "Web Security",
         "OTP"
       ],
-      "problem": "Architect a hardened authentication engine supporting two-factor OTP verification and secure session management.",
-      "solution": "Engineered a secure login, registration, OTP verification, and password recovery system in native PHP with anti-brute force throttling and CSRF protection.",
+      "problem": "Login, registration, one-time codes and password recovery in plain PHP, used as the base for other projects.",
+      "solution": "The work is in the failure cases: throttling repeated attempts, making a session unusable after a password change, and checking every form post against a CSRF token.",
       "keyDecisions": [
-        "Salted password hashing and OTP verification flow",
-        "Session hijacking prevention & CSRF tokens",
-        "SQL injection mitigation via prepared PDO statements"
-      ]
+        "Salted password hashing, with one-time codes that expire and cannot be reused",
+        "Session version bumped on password change, so old sessions stop working",
+        "Prepared statements throughout and a CSRF token on every post"
+      ],
+      "githubUrl": "https://github.com/basselessamm/lap_git_hub_bassel"
     },
     {
       "id": "proj-5",
-      "title": "Custom Content Management System",
+      "title": "Custom CMS",
       "role": "Full Stack Developer",
       "category": "core",
-      "categoryLabel": "Core Back-End (PHP / Laravel)",
+      "categoryLabel": "Core Back-End (PHP / Vue)",
       "stack": [
         "PHP",
         "Vue.js",
         "MySQL",
         "Web Security"
       ],
-      "problem": "Build a secure, flexible content management system with dynamic page building and role-based access.",
-      "solution": "Architected a CMS with a hardened authentication layer, role-based content control, and a Vue.js-powered reactive admin dashboard.",
+      "problem": "A small CMS where an editor builds pages and a writer only edits their own sections, with roles enforced on the server.",
+      "solution": "Pages are stored as blocks instead of HTML, so the admin can rearrange them and the front end renders each block type; permissions are checked per role on every save, not only when the page is drawn.",
       "keyDecisions": [
-        "Secure authentication with session management",
-        "Role-based content access control",
-        "Vue.js reactive admin interface"
-      ]
+        "Page content stored as typed blocks, not raw HTML",
+        "Role checked on the server for every save and publish",
+        "Vue admin panel that edits a page without reloading it"
+      ],
+      "privateSource": true
     },
     {
       "id": "proj-roadbook",
-      "title": "RoadBook — 360° Automotive Digital Showroom",
-      "role": "Frontend & Interactive UI Developer",
+      "title": "RoadBook — 360° Car Showroom",
+      "role": "Frontend Developer",
       "category": "secondary",
-      "categoryLabel": "Secondary Track (React 19 / Interactive UI)",
+      "categoryLabel": "Frontend / Interactive",
       "stack": [
         "React 19",
         "Tailwind CSS 4",
         "Vite",
-        "Canvas 360°",
-        "Sound Design"
+        "Canvas 360°"
       ],
-      "problem": "Modern automotive showroom experiences often suffer from sluggish loading, jittery rotational frames, and fragmented technical specifications across disparate pages.",
-      "solution": "Engineered an interactive 360° vehicle showroom in React 19 and Tailwind CSS 4 with seamless drag-to-rotate canvas buffering, dynamic telemetry hotspot modals, real-time specifications, and interactive sound design.",
+      "problem": "An Arabic right-to-left showroom page where the car can be dragged to turn 360 degrees, with specification hotspots and sound.",
+      "solution": "Dragging has to feel instant, so the frames are preloaded and drawn from a buffer on the canvas instead of swapping images in the DOM. The hotspots stay anchored to the car's angle as it turns.",
       "keyDecisions": [
-        "Pre-cached 360-degree high-res frame sequence buffer for zero-lag drag rotation",
-        "React 19 compiler optimizations with fluid micro-interactions and touch gestures",
-        "Dynamic telemetry hotspot modals and integrated acoustic sound design"
+        "Frame sequence preloaded and drawn on canvas, so a drag never waits on an image",
+        "Hotspots positioned by angle, so they follow the car as it turns",
+        "Right-to-left layout and Arabic type handled from the start"
       ],
+      "image": "/shots/roadbook.webp",
+      "imageAlt": "RoadBook showroom home page",
       "githubUrl": "https://github.com/basselessamm/roadbook-showroom-experience",
       "liveUrl": "https://basselessamm.github.io/roadbook-showroom-experience/"
     },
     {
       "id": "proj-6",
-      "title": "Athr (أَثَر) - Islamic Productivity App",
-      "role": "Mobile Developer (Secondary Track)",
+      "title": "Athr (أَثَر) — Habits & Quran App",
+      "role": "Mobile Developer",
       "category": "secondary",
-      "categoryLabel": "Secondary Track (Flutter / Mobile)",
+      "categoryLabel": "Mobile (Flutter)",
       "stack": [
         "Dart",
-        "Flutter",
-        "Cross-Platform UI"
+        "Flutter"
       ],
-      "problem": "Design a minimalist, distraction-free Islamic productivity companion app centered around daily habits and positive impact.",
-      "solution": "Built a clean Flutter mobile app featuring custom circular progress widgets, habit tracking, and responsive Arabic typography.",
+      "problem": "A quiet Flutter app for daily habits, Quran reading and azkar, in Arabic first.",
+      "solution": "Arabic type and a calm layout: circular progress, no streaks or badges, and everything stored on the device so it works without an account.",
       "keyDecisions": [
-        "Minimalist UX/UI inspired by concentric ripple geometry",
-        "State management using Flutter Provider",
-        "Offline-first local storage persistence"
-      ]
-    },
-    {
-      "id": "proj-7",
-      "title": "OncoApp - Healthcare & Medical Mobile App",
-      "role": "Mobile Developer (Secondary Track)",
-      "category": "secondary",
-      "categoryLabel": "Secondary Track (Flutter / Mobile)",
-      "stack": [
-        "Dart",
-        "Flutter",
-        "REST APIs"
+        "Arabic typography and layout before any other language",
+        "Progress shown as a ring, with no streak pressure",
+        "Local storage only, no account and no server"
       ],
-      "problem": "Create a patient-facing oncology mobile application to assist with treatment tracking and appointment reminders.",
-      "solution": "Developed a Flutter cross-platform mobile application providing intuitive healthcare tracking, dosage schedules, and medical reports.",
-      "keyDecisions": [
-        "Clean mobile interface tailored for patient accessibility",
-        "Integration with medical REST API endpoints",
-        "Local notification reminders for treatment schedules"
-      ],
-      "githubUrl": "https://github.com/basselessamm/oncoapp"
+      "privateSource": true
     },
     {
       "id": "proj-8",
-      "title": "Gym Workout & Routine Tracker",
-      "role": "Mobile Developer (Secondary Track)",
+      "title": "Gym Workout Tracker",
+      "role": "Mobile Developer",
       "category": "secondary",
-      "categoryLabel": "Secondary Track (Flutter / Mobile)",
+      "categoryLabel": "Mobile (Flutter)",
       "stack": [
         "Dart",
-        "Flutter",
-        "Mobile UI"
+        "Flutter"
       ],
-      "problem": "Build a lightweight mobile companion for gym-goers to log workout sets, track progress, and monitor exercise routines.",
-      "solution": "Engineered a Flutter mobile application focusing on quick touch inputs during workouts and dynamic progress visualizations.",
+      "problem": "A phone app to log sets during a workout without fighting the keyboard.",
+      "solution": "Logging has to take one or two taps between sets, so the input is a big number pad and the last session's numbers are filled in already.",
       "keyDecisions": [
-        "Custom fitness set logging interface",
-        "Fast local caching for instant workout loading",
-        "Responsive cross-device layout"
+        "Number pad input sized for a hand that is mid-workout",
+        "Previous session's weights pre-filled per exercise",
+        "Workouts cached locally so the list opens instantly"
       ],
       "githubUrl": "https://github.com/basselessamm/gym-workout"
     },
     {
       "id": "proj-9",
-      "title": "Interactive Event & Books Guide",
-      "role": "Frontend Developer (Secondary Track)",
+      "title": "Books & Events Guide",
+      "role": "Frontend Developer",
       "category": "secondary",
-      "categoryLabel": "Secondary Track (Frontend / Academic)",
+      "categoryLabel": "Frontend (Angular)",
       "stack": [
         "Angular",
         "TypeScript",
         "HTML/CSS"
       ],
-      "problem": "Build an interactive web SPA guide for event scheduling and book catalogs.",
-      "solution": "Built an Angular frontend application with component modularity and type-safe API integration.",
+      "problem": "A small Angular app to browse a book catalogue and an event schedule.",
+      "solution": "Built as a learning project: typed models for every API response, one component per view, and a shared service instead of the same fetch call copied into each screen.",
       "keyDecisions": [
-        "Angular component hierarchy",
-        "TypeScript type safety across interfaces",
-        "Responsive grid styling"
+        "Typed models for every API response",
+        "One service for data, components only render",
+        "Responsive grid for the catalogue"
       ],
       "githubUrl": "https://github.com/basselessamm/books_guide"
     }
@@ -300,14 +348,14 @@
       "year": "2025",
       "institution": "Information Technology Institute (ITI)",
       "program": "Full Stack PHP Development Track",
-      "description": "Intensive professional training program focused on enterprise PHP development, Laravel, databases, and modern frontend frameworks."
+      "description": "A five-month scholarship covering PHP, Laravel, databases and the front-end frameworks that go with them."
     },
     {
       "id": "edu-2",
       "year": "2024",
       "institution": "Faculty of Commerce",
       "program": "Business Information Systems (BIS)",
-      "description": "Bachelor's degree covering information systems, database management, business process modeling, and data analysis."
+      "description": "Information systems, database management and business process analysis."
     }
   ]
 }

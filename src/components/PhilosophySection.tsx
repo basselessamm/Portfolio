@@ -9,7 +9,7 @@ function WordReveal({ word, index, scrollYProgress }: { word: string; index: num
   const wordOpacity = useTransform(scrollYProgress, [start, end], [0.12, 1]);
   const wordY = useTransform(scrollYProgress, [start, end], [24, 0]);
 
-  const isSpecial = word === "SURVIVE" || word === "SCALE.";
+  const isSpecial = word === "BORING." || word === "WORKS.";
 
   return (
     <motion.span
@@ -73,7 +73,7 @@ export default function PhilosophySection({
             >
               <div className={`w-1.5 h-10 rounded-full mb-6 ${idx % 2 === 0 ? "bg-[var(--accent)]" : "bg-[var(--accent-cyan)]"}`} />
               <h3 className="text-xl font-bold text-[var(--accent)] uppercase tracking-widest border-b border-[var(--border)] pb-4">
-                {card.title} //
+                {card.title}
               </h3>
               <p className="text-lg text-[var(--text-primary)] leading-relaxed font-mono italic my-4">
                 &ldquo;{card.quote.replace(/"/g, "")}&rdquo;

@@ -53,10 +53,10 @@ export default function SkillsSection({
             className="mb-12"
           >
             <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-3">
-              Technical DNA & Competencies //
+              Skills
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
-              Interactive Matrix
+              Where each tool is used
             </h2>
             <p className="mt-4 text-xs sm:text-sm font-mono text-[var(--text-tertiary)] uppercase tracking-wider">
               <span className="hidden sm:inline">Hover over</span>
@@ -83,7 +83,7 @@ export default function SkillsSection({
                     </span>
                   </div>
                   <span className="text-[11px] font-mono text-[var(--text-secondary)]">
-                    Applied in {projects.filter((p) => isProjectActive(p.stack)).length} core production systems
+                    Used in {projects.filter((p) => isProjectActive(p.stack)).length} projects
                   </span>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export default function SkillsSection({
           <div className="sticky top-28 p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] backdrop-blur-xl shadow-2xl">
             <div className="flex items-center justify-between mb-6 border-b border-[var(--border)] pb-3">
               <h3 className="text-xs font-mono tracking-widest uppercase text-[var(--text-primary)] font-bold">
-                Live System Trace //
+                Used in
               </h3>
               {hoveredSkill && (
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30 font-bold">

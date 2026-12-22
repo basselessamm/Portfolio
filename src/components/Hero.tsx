@@ -27,11 +27,11 @@ export default function Hero({
   const yBg = useTransform(scrollYProgress, [0, 1], [0, 80]);
 
   const pipelineSteps = [
-    { name: "HTTP Request", detail: "POST /api/v1/orders", latency: "0.12ms", tag: "GATEWAY" },
-    { name: "RBAC & Validation", detail: "FormRequest & JWT Guard", latency: "0.24ms", tag: "SECURITY" },
-    { name: "Application Service", detail: "CreateOrderUseCase (Clean Layer)", latency: "0.41ms", tag: "APPLICATION" },
-    { name: "Domain Aggregate", detail: "OrderEntity::calculateTotal()", latency: "0.15ms", tag: "DOMAIN" },
-    { name: "MySQL Persistence", detail: "PDO Prepared Transaction", latency: "0.62ms", tag: "INFRASTRUCTURE" },
+    { name: "HTTP Request", detail: "POST /api/v1/orders", tag: "GATEWAY" },
+    { name: "RBAC & Validation", detail: "FormRequest & JWT Guard", tag: "SECURITY" },
+    { name: "Application Service", detail: "CreateOrderUseCase", tag: "APPLICATION" },
+    { name: "Domain Aggregate", detail: "OrderEntity::calculateTotal()", tag: "DOMAIN" },
+    { name: "MySQL Persistence", detail: "PDO Prepared Transaction", tag: "INFRASTRUCTURE" },
   ];
 
   return (
@@ -80,7 +80,7 @@ export default function Hero({
           className="space-y-2"
         >
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-tight leading-[1.02] uppercase text-[var(--text-primary)]">
-            I Architect The Systems <br />
+            I Build The Systems <br />
             <span className="bg-gradient-to-r from-[var(--accent)] via-[#00e5bf] to-[var(--accent-cyan)] bg-clip-text text-transparent">
               Behind The Interface.
             </span>
@@ -128,7 +128,7 @@ export default function Hero({
             style={{ touchAction: "manipulation" }}
             className="inline-flex items-center justify-center sm:justify-start px-4 py-2 sm:py-3.5 text-[var(--text-secondary)] hover:text-[var(--accent)] text-xs font-mono tracking-wider uppercase transition-colors"
           >
-            Initialize Contact →
+            Get in touch →
           </a>
         </motion.div>
 
@@ -150,11 +150,11 @@ export default function Hero({
             </div>
             <div className="flex items-center gap-3 sm:gap-4 text-[10px] sm:text-[11px] font-mono">
               <span className="text-[var(--accent)] font-semibold">
-                ~1.54ms Latency
+                One request, five layers
               </span>
               <span className="text-[var(--border)]">|</span>
               <span className="text-[var(--accent-cyan)]">
-                Zero Framework Leak
+                No framework in the domain
               </span>
             </div>
           </div>
@@ -179,9 +179,6 @@ export default function Hero({
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-[9px] font-mono tracking-widest text-[var(--accent)] uppercase">
                         L.{idx + 1} // {step.tag}
-                      </span>
-                      <span className="text-[9px] font-mono text-[var(--text-tertiary)]">
-                        {step.latency}
                       </span>
                     </div>
                     <h4 className="text-xs font-bold text-[var(--text-primary)] truncate">
