@@ -153,8 +153,6 @@ export const PROJECTS: Project[] = [
       "Offline queue with one-time keys, so a retried payment never lands twice",
       "Statement per customer, built to print and to send as an image",
     ],
-    image: "/shots/rezq.webp",
-    imageAlt: "Rezq Elbanat sign-in screen",
     liveUrl: "https://rezq-elbanat.pages.dev",
   },
   {
