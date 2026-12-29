@@ -1,32 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import "./ledger.css";
 
 export const metadata: Metadata = {
-  title: "Bassel Essam — Full Stack Developer",
+  title: "Bassel Essam — Web systems for shops",
   description:
-    "Portfolio of Bassel Essam Kamal Mohamed. Full Stack Developer with a Back-End Focus specializing in PHP, Laravel, Clean Architecture, and Domain-Driven Design.",
+    "Web systems for small businesses in Egypt: a gym desk, a clothing store, a phone shop's installment book, a car showroom.",
   keywords: [
     "Bassel Essam",
-    "Full Stack Developer",
-    "PHP",
+    "web systems",
+    "POS",
+    "installment management",
+    "Egypt",
     "Laravel",
-    "Clean Architecture",
-    "DDD",
-    "Back-End Developer",
-    "Cairo",
   ],
+  openGraph: {
+    title: "Bassel Essam — Web systems for shops",
+    description:
+      "A gym desk, a clothing store, a phone shop's installment book, a car showroom.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -35,29 +28,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var saved = localStorage.getItem('theme');
-                  // One look: the site is dark unless the visitor picked light themselves.
-                  if (saved === 'light') {
-                    document.documentElement.classList.add('light');
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <SmoothScroll>{children}</SmoothScroll>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
