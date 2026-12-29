@@ -64,7 +64,7 @@ export default function Navbar({ identity = DEFAULT_IDENTITY }: { identity?: Ide
           <ThemeToggle />
           <a
             href="#contact"
-            className="px-4 py-1.5 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-dim)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#080a0f] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200"
+            className="pb-1 border-b border-[var(--accent)]/50 text-[var(--accent)] hover:border-[var(--accent)] text-[11px] font-mono tracking-[0.18em] uppercase transition-colors duration-200"
           >
             Contact
           </a>
@@ -122,7 +122,7 @@ export default function Navbar({ identity = DEFAULT_IDENTITY }: { identity?: Ide
                 <a
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="block text-center py-2.5 rounded-xl bg-[var(--accent)] text-[#080a0f] font-mono font-bold text-xs uppercase tracking-wider"
+                  className="block text-center py-2.5 border-b border-[var(--accent)]/50 text-[var(--accent)] font-mono text-xs uppercase tracking-[0.18em]"
                 >
                   Contact Me
                 </a>

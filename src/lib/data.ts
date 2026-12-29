@@ -78,7 +78,7 @@ export const IDENTITY: IdentityData = {
   linkedin: "https://linkedin.com/in/bassel-essam-5a66b6252",
   github: "https://github.com/basselessamm",
   phone: "+20 1212301635",
-  location: "Cairo, Egypt",
+  location: "Egypt",
 };
 
 export const INTRO: IntroData = {
@@ -139,13 +139,13 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "rezq-elbanat",
-    title: "Rezq Elbanat: Installment Shop System",
+    title: "Installment Shop System",
     role: "Developer (TypeScript / Cloudflare)",
     category: "core",
     categoryLabel: "Live client app",
     stack: ["TypeScript", "Hono", "Cloudflare Workers", "D1", "PWA"],
     problem:
-      "A phone shop sells devices on installment and kept the whole ledger in a paper notebook. This replaces it: stock by IMEI, contracts, monthly payments, and an account statement the owner can print or send on WhatsApp. Live at rezq-elbanat.pages.dev.",
+      "A phone shop sells devices on installment and kept the whole ledger in a paper notebook. This replaces it: stock by IMEI, contracts, monthly payments, and an account statement the owner can print or send on WhatsApp.",
     solution:
       "The statement had to match the notebook month by month, including customers who pay less one month and make it up the next. Payments are also recorded in the shop when the connection drops, so the app queues them and sends each one once when it is back.",
     keyDecisions: [
@@ -153,17 +153,16 @@ export const PROJECTS: Project[] = [
       "Offline queue with one-time keys, so a retried payment never lands twice",
       "Statement per customer, built to print and to send as an image",
     ],
-    liveUrl: "https://rezq-elbanat.pages.dev",
   },
   {
     id: "kba-store",
-    title: "KBA: Online Clothing Store",
+    title: "Clothing Store",
     role: "Developer (Laravel)",
     category: "core",
     categoryLabel: "Live store",
     stack: ["Laravel", "MySQL", "Tailwind CSS"],
     problem:
-      "An online store for a women's clothing shop: categories, sizes and a size guide, cash-on-delivery checkout, and an admin panel where the owner adds products and follows orders. Live at kbafashion.rf.gd.",
+      "An online store for a women's clothing shop: categories, sizes and a size guide, cash-on-delivery checkout, and an admin panel where the owner adds products and follows orders.",
     solution:
       "Most customers browse on a phone, so the product page, cart and checkout were built and tested there first. The photos carry the design, which meant keeping the type and the controls small and out of their way.",
     keyDecisions: [
@@ -172,8 +171,7 @@ export const PROJECTS: Project[] = [
       "The owner adds products and changes stock without touching code",
     ],
     image: "/shots/kba.webp",
-    imageAlt: "KBA storefront home page",
-    liveUrl: "https://kbafashion.rf.gd",
+    imageAlt: "Clothing store home page",
   },
   {
     id: "proj-2",

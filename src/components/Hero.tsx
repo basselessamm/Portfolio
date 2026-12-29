@@ -21,10 +21,11 @@ export default function Hero({
 
   const [activeStep, setActiveStep] = useState(0);
 
-  // Parallax effects
-  const yText = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const opacityText = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
-  const yBg = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  // The room moves slower than the page: the screen the site is built on.
+  const yShot = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const scaleShot = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const yText = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const opacityText = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   const pipelineSteps = [
     { name: "HTTP Request", detail: "POST /api/v1/orders", tag: "GATEWAY" },
@@ -38,130 +39,106 @@ export default function Hero({
     <section
       id="about"
       ref={containerRef}
-      className="relative w-full min-h-screen flex flex-col justify-center px-6 pt-32 pb-20 overflow-hidden"
+      className="relative w-full min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#07080A]"
     >
-      {/* Massive ambient background typography */}
-      <motion.div
-        style={{ y: yBg, opacity: useTransform(scrollYProgress, [0, 0.5], [0.03, 0]) }}
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0"
-      >
-        <span className="text-[26vw] font-bold tracking-tighter leading-none text-[var(--text-primary)] opacity-40 whitespace-nowrap">
-          SYSTEMS
-        </span>
+      {/* The actual system, full bleed: his gym dashboard, the one he sells. */}
+      <motion.div style={{ y: yShot, scale: scaleShot }} className="absolute inset-0 z-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/shots/biggym.webp"
+          alt="Big GYM dashboard, the system Bassel sells to gyms"
+          className="w-full h-full object-cover object-top opacity-[0.55]"
+        />
       </motion.div>
 
-      <motion.div 
+      {/* Scrim: dark from the bottom, so the type sits on the room, not on a card. */}
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#07080A] via-[#07080A]/85 to-[#07080A]/25" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#07080A]/90 via-[#07080A]/30 to-transparent" />
+
+      <motion.div
         style={{ y: yText, opacity: opacityText }}
-        className="max-w-6xl mx-auto w-full relative z-10"
+        className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-8 pb-16 sm:pb-24 pt-40"
       >
-        {/* Eyebrow / Technical Title */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease, delay: 0.1 }}
-          className="flex flex-wrap items-center gap-3 mb-6"
+          transition={{ duration: 0.7, ease, delay: 0.05 }}
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.22em] text-white/55"
         >
-          <span className="px-3 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--border)] text-[var(--accent)] font-mono text-xs font-semibold tracking-wider uppercase shadow-sm">
-            {identity.title}
-          </span>
-          <span className="text-xs font-mono text-[var(--text-tertiary)] hidden sm:inline">
-            //
-          </span>
-          <span className="text-xs font-mono text-[var(--text-secondary)] tracking-wider">
-            {identity.focus} · Clean Architecture & DDD
-          </span>
+          <span className="text-white/85">{identity.name}</span>
+          <span className="h-px w-8 bg-white/25" />
+          <span>{identity.focus}</span>
+          <span className="h-px w-8 bg-white/25" />
+          <span>Egypt</span>
         </motion.div>
 
-        {/* Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
+        <motion.h1
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.2 }}
-          className="space-y-2"
+          transition={{ duration: 0.9, ease, delay: 0.15 }}
+          className="mt-7 font-extrabold tracking-[-0.03em] leading-[0.94] text-white text-[clamp(2.5rem,7vw,5.4rem)]"
         >
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-tight leading-[1.02] uppercase text-[var(--text-primary)]">
-            I Build The Systems <br />
-            <span className="bg-gradient-to-r from-[var(--accent)] via-[#00e5bf] to-[var(--accent-cyan)] bg-clip-text text-transparent">
-              Behind The Interface.
-            </span>
-          </h1>
-        </motion.div>
+          I build the systems
+          <br />
+          behind the interface.
+        </motion.h1>
 
-        {/* Subline */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease, delay: 0.4 }}
-          className="mt-6 md:mt-8 text-base md:text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed font-normal"
+          transition={{ duration: 0.8, ease, delay: 0.3 }}
+          className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-white/65"
         >
           {intro.subline}
         </motion.p>
 
-        {/* CTA Actions */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease, delay: 0.55 }}
-          className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4"
+          transition={{ duration: 0.8, ease, delay: 0.45 }}
+          className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.2em]"
         >
-          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-4">
-            <a
-              href="#projects"
-              style={{ touchAction: "manipulation" }}
-              className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-[var(--accent)] text-[#080a0f] text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-md"
-            >
-              <span>Explore</span>
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </a>
-            <a
-              href="#architecture-live"
-              style={{ touchAction: "manipulation" }}
-              className="inline-flex items-center justify-center px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-primary)] text-xs font-mono font-semibold uppercase tracking-wider hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 transition-all shadow-sm truncate"
-            >
-              Schemas & Core
-            </a>
-          </div>
+          <a
+            href="#projects"
+            style={{ touchAction: "manipulation" }}
+            className="text-white/85 border-b border-white/30 hover:border-white hover:text-white pb-1.5 transition-colors"
+          >
+            The work
+          </a>
+          <a
+            href="#architecture-live"
+            style={{ touchAction: "manipulation" }}
+            className="text-white/60 border-b border-white/15 hover:border-white/60 hover:text-white pb-1.5 transition-colors"
+          >
+            How it is built
+          </a>
           <a
             href="#contact"
             style={{ touchAction: "manipulation" }}
-            className="inline-flex items-center justify-center sm:justify-start px-4 py-2 sm:py-3.5 text-[var(--text-secondary)] hover:text-[var(--accent)] text-xs font-mono tracking-wider uppercase transition-colors"
+            className="text-white/60 border-b border-white/15 hover:border-white/60 hover:text-white pb-1.5 transition-colors"
           >
-            Get in touch →
+            Get in touch
           </a>
         </motion.div>
 
-        {/* Authentic Engineering Artifact: Live Clean Architecture Request Flow Pipeline */}
+        {/* One request, five layers: the artifact, not a diagram of one. */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease, delay: 0.7 }}
-          className="mt-12 sm:mt-14 p-4 sm:p-6 rounded-2xl bg-[var(--surface-1)]/90 border border-[var(--border)] backdrop-blur-xl shadow-2xl relative overflow-hidden"
+          transition={{ duration: 1, ease, delay: 0.6 }}
+          className="mt-14 sm:mt-16 border-t border-white/10 pt-6"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[var(--border)]">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <span className="font-mono text-xs font-bold text-[var(--text-primary)] tracking-wider">
-                EXECUTION PIPELINE //
-              </span>
-              <span className="font-mono text-[10px] sm:text-[11px] text-[var(--text-tertiary)]">
-                Clean DDD Flow
-              </span>
-            </div>
-            <div className="flex items-center gap-3 sm:gap-4 text-[10px] sm:text-[11px] font-mono">
-              <span className="text-[var(--accent)] font-semibold">
-                One request, five layers
-              </span>
-              <span className="text-[var(--border)]">|</span>
-              <span className="text-[var(--accent-cyan)]">
-                No framework in the domain
-              </span>
-            </div>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/70">
+              Execution pipeline
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+              One request, five layers · no framework in the domain
+            </span>
           </div>
 
-          {/* Interactive Step Navigator - Horizontal Swipe on Mobile */}
-          <div className="overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 mt-3 sm:mt-4">
-            <div className="flex sm:grid sm:grid-cols-5 gap-2 sm:gap-2.5 min-w-[560px] sm:min-w-0">
+          <div className="mt-4 overflow-x-auto scrollbar-none -mx-6 px-6 sm:mx-0 sm:px-0">
+            <div className="flex gap-6 sm:gap-8 min-w-[560px] sm:min-w-0">
               {pipelineSteps.map((step, idx) => {
                 const isSelected = activeStep === idx;
                 return (
@@ -169,54 +146,38 @@ export default function Hero({
                     key={step.name}
                     type="button"
                     onClick={() => setActiveStep(idx)}
+                    onMouseEnter={() => setActiveStep(idx)}
                     style={{ touchAction: "manipulation" }}
-                    className={`flex-1 min-w-[130px] sm:min-w-0 p-2.5 sm:p-3 rounded-xl text-left border transition-all duration-200 cursor-pointer active:scale-95 ${
-                      isSelected
-                        ? "bg-[var(--surface-2)] border-[var(--accent)] shadow-[0_0_15px_rgba(0,245,160,0.15)]"
-                        : "bg-[var(--surface-2)]/40 border-[var(--border)] hover:border-[var(--border-hover)]"
+                    className={`flex-1 min-w-[120px] text-left pb-3 border-b transition-colors duration-200 cursor-pointer ${
+                      isSelected ? "border-white" : "border-white/15 hover:border-white/40"
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[9px] font-mono tracking-widest text-[var(--accent)] uppercase">
-                        L.{idx + 1} // {step.tag}
-                      </span>
-                    </div>
-                    <h4 className="text-xs font-bold text-[var(--text-primary)] truncate">
+                    <span
+                      className={`block font-mono text-[9px] uppercase tracking-[0.2em] mb-2 ${
+                        isSelected ? "text-white/70" : "text-white/30"
+                      }`}
+                    >
+                      L.{idx + 1} {step.tag}
+                    </span>
+                    <span
+                      className={`block text-[13px] font-semibold leading-tight ${
+                        isSelected ? "text-white" : "text-white/55"
+                      }`}
+                    >
                       {step.name}
-                    </h4>
-                    <p className="text-[10px] font-mono text-[var(--text-secondary)] truncate mt-0.5">
-                      {step.detail}
-                    </p>
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Active Step Details Bar */}
-          <div className="mt-4 px-4 py-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex flex-wrap items-center justify-between text-xs font-mono">
-            <span className="text-[var(--text-secondary)]">
-              Active Layer: <strong className="text-[var(--text-primary)]">{pipelineSteps[activeStep].name}</strong> — <span className="text-[var(--accent)]">{pipelineSteps[activeStep].detail}</span>
-            </span>
-            <span className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-wider">
-              Enforcing Strict Dependency Rule
-            </span>
+          <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px] text-white/45">
+            <span className="text-white/75">{pipelineSteps[activeStep].tag}</span>
+            <span className="text-white/20">/</span>
+            <span className="text-white/70">{pipelineSteps[activeStep].detail}</span>
           </div>
         </motion.div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-        aria-hidden="true"
-      >
-        <span className="text-[10px] font-mono tracking-widest text-[var(--text-tertiary)] uppercase">
-          Scroll To Inspect Systems
-        </span>
-        <div className="w-px h-8 bg-gradient-to-b from-[var(--accent)] to-transparent" />
       </motion.div>
     </section>
   );
