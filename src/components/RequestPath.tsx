@@ -81,7 +81,7 @@ export default function RequestPath({ compact = false }: { compact?: boolean }) 
       </div>
 
       {/* The rail: the request travelling through the system, not an arrow diagram of one. */}
-      <div className="relative mt-5">
+      <div className="relative mt-5 hidden sm:block">
         <div className="absolute left-0 right-0 top-[7px] h-px bg-white/12" />
         <motion.div
           className="absolute left-0 top-[7px] h-px bg-white/70"
@@ -131,6 +131,42 @@ export default function RequestPath({ compact = false }: { compact?: boolean }) 
             );
           })}
         </div>
+      </div>
+
+      {/* Narrow screens: the same five layers, read top to bottom. */}
+      <div className="mt-4 sm:hidden">
+        {LAYERS.map((layer, idx) => {
+          const on = idx === step;
+          return (
+            <button
+              key={layer.tag}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setStep(idx);
+                setPinned(true);
+              }}
+              style={{ touchAction: "manipulation" }}
+              className="flex w-full items-baseline gap-3 border-b border-white/10 py-3 text-left cursor-pointer"
+            >
+              <span
+                className={`font-mono text-[9px] tabular-nums ${on ? "text-[var(--accent)]" : "text-white/35"}`}
+              >
+                L.{idx + 1}
+              </span>
+              <span
+                className={`font-mono text-[10px] uppercase tracking-[0.16em] ${
+                  on ? "text-white" : "text-white/55"
+                }`}
+              >
+                {layer.tag}
+              </span>
+              <span className={`ml-auto text-[11px] ${on ? "text-white" : "text-white/40"}`}>
+                {layer.name}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* What happens at the lit layer, in the system's own words. */}
