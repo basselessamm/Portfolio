@@ -30,7 +30,7 @@ export default function Home() {
 
           <div className="section-head">
             <h2>Work</h2>
-            <span className="mono">Open a row for the screen and the detail</span>
+            <span className="mono hint">Open any row for its screen and the detail</span>
           </div>
 
           <Work />
