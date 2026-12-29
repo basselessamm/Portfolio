@@ -172,7 +172,7 @@ html.lenis, html.lenis body {
 }
 
 /* The navbar sits on the dark hero before the page scrolls: keep it dark and legible there. */
-nav.nav-dark { background: rgba(7, 8, 10, 0.42) !important; border-color: rgba(255, 255, 255, 0.10) !important; }
+nav.nav-dark { background: linear-gradient(to bottom, rgba(7, 8, 10, 0.82), rgba(7, 8, 10, 0)) !important; border-color: transparent !important; }
 nav.nav-dark a, nav.nav-dark span, nav.nav-dark button { color: #F2F1EE !important; }
 nav.nav-dark a:hover, nav.nav-dark button:hover { color: #FFFFFF !important; }
-nav.nav-dark .w-8.h-8 { background: rgba(255,255,255,0.06) !important; border-color: rgba(255,255,255,0.14) !important; }
+

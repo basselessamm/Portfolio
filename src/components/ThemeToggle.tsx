@@ -31,7 +31,7 @@ export default function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] opacity-0 pointer-events-none" />
+      <div className="w-10 h-10 opacity-0 pointer-events-none" />
     );
   }
 
@@ -43,7 +43,7 @@ export default function ThemeToggle() {
       style={{ touchAction: "manipulation" }}
       aria-label={`Switch to ${isLight ? "Dark" : "Light"} theme`}
       title={`Switch to ${isLight ? "Dark" : "Light"} Mode`}
-      className="relative p-2 min-w-[40px] min-h-[40px] sm:w-9 sm:h-9 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm group active:scale-95"
+      className="relative p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer group"
     >
       <motion.div
         key={theme}
@@ -54,7 +54,7 @@ export default function ThemeToggle() {
       >
         {isLight ? (
           // Sun Icon (Crisp, engineering style)
-          <svg className="w-4 h-4 text-amber-600 group-hover:text-amber-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg className="w-[15px] h-[15px] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2" />
             <path d="M12 20v2" />
@@ -67,7 +67,7 @@ export default function ThemeToggle() {
           </svg>
         ) : (
           // Moon Icon (Electric cyan crescent)
-          <svg className="w-4 h-4 text-[var(--accent-cyan)] group-hover:text-[var(--accent)] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg className="w-[15px] h-[15px] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         )}
