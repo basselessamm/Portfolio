@@ -43,11 +43,8 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('theme');
+                  // One look: the site is dark unless the visitor picked light themselves.
                   if (saved === 'light') {
-                    document.documentElement.classList.add('light');
-                  } else if (saved === 'dark') {
-                    document.documentElement.classList.remove('light');
-                  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
                     document.documentElement.classList.add('light');
                   }
                 } catch (e) {}

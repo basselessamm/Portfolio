@@ -14,10 +14,8 @@ function WordReveal({ word, index, scrollYProgress }: { word: string; index: num
   return (
     <motion.span
       style={{ opacity: wordOpacity, y: wordY }}
-      className={`text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-none ${
-        isSpecial
-          ? "bg-gradient-to-r from-[var(--accent)] to-[var(--accent-cyan)] bg-clip-text text-transparent"
-          : "text-[var(--text-primary)]"
+      className={`text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-[-0.04em] leading-[0.92] ${
+        isSpecial ? "text-[var(--accent)]" : "text-[var(--text-primary)]"
       }`}
     >
       {word}
@@ -67,18 +65,22 @@ export default function PhilosophySection({
           {cards.map((card, idx) => (
             <div
               key={card.title}
-              className={`p-6 sm:p-8 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] backdrop-blur-xl shadow-2xl relative overflow-hidden group hover:border-[var(--accent)]/40 transition-all duration-300 ${
-                idx % 2 === 1 ? "md:mt-12" : ""
+              className={`border-t border-[var(--border)] pt-6 ${
+                idx % 2 === 1 ? "md:mt-14" : ""
               }`}
             >
-              <div className={`w-1.5 h-10 rounded-full mb-6 ${idx % 2 === 0 ? "bg-[var(--accent)]" : "bg-[var(--accent-cyan)]"}`} />
-              <h3 className="text-xl font-bold text-[var(--accent)] uppercase tracking-widest border-b border-[var(--border)] pb-4">
-                {card.title}
-              </h3>
-              <p className="text-lg text-[var(--text-primary)] leading-relaxed font-mono italic my-4">
-                &ldquo;{card.quote.replace(/"/g, "")}&rdquo;
+              <div className="flex items-baseline justify-between gap-4 mb-4">
+                <h3 className="text-[11px] font-mono font-bold text-[var(--accent)] uppercase tracking-[0.22em]">
+                  {card.title}
+                </h3>
+                <span className="font-mono text-[10px] text-[var(--text-tertiary)] tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <p className="text-xl md:text-2xl text-[var(--text-primary)] leading-snug tracking-[-0.01em] mb-4">
+                {card.quote.replace(/"/g, "")}
               </p>
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed">
                 {card.description}
               </p>
             </div>

@@ -104,37 +104,26 @@ export default function SchemaExplorer() {
 
           {/* Tab Switcher */}
           <div className="overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
-            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] font-mono text-xs shadow-sm min-w-full sm:min-w-0">
-              <button
-                onClick={() => setActiveTab("schema")}
-                className={`px-3.5 sm:px-4 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === "schema"
-                    ? "bg-[var(--accent)] text-[#080a0f] font-bold shadow-md"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                SQL Schema
-              </button>
-              <button
-                onClick={() => setActiveTab("architecture")}
-                className={`px-3.5 sm:px-4 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === "architecture"
-                    ? "bg-[var(--accent-cyan)] text-[#080a0f] font-bold shadow-md"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                DDD Layers
-              </button>
-              <button
-                onClick={() => setActiveTab("code")}
-                className={`px-3.5 sm:px-4 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === "code"
-                    ? "bg-[var(--text-primary)] text-[var(--background)] font-bold shadow-md"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                Clean Code
-              </button>
+            <div className="inline-flex items-center gap-6 font-mono text-[10px] uppercase tracking-[0.18em]">
+              {([
+                { id: "schema", label: "SQL schema" },
+                { id: "architecture", label: "DDD layers" },
+                { id: "code", label: "Clean code" },
+              ] as const).map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  aria-pressed={activeTab === tab.id}
+                  style={{ touchAction: "manipulation" }}
+                  className={`pb-1.5 border-b transition-colors cursor-pointer whitespace-nowrap ${
+                    activeTab === tab.id
+                      ? "text-[var(--accent)] border-[var(--accent)]"
+                      : "text-[var(--text-secondary)] border-transparent hover:text-[var(--text-primary)] hover:border-[var(--border)]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -153,10 +142,10 @@ export default function SchemaExplorer() {
                       type="button"
                       onClick={() => setSelectedTable(table)}
                       style={{ touchAction: "manipulation" }}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold whitespace-nowrap border transition-all cursor-pointer flex items-center gap-2 active:scale-95 ${
+                      className={`px-3 py-2 text-[11px] font-mono whitespace-nowrap border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
                         isSelected
-                          ? "bg-[var(--accent)] text-[#080a0f] border-[var(--accent)] shadow-md"
-                          : "bg-[var(--surface-1)] text-[var(--text-secondary)] border-[var(--border)]"
+                          ? "text-[var(--accent)] border-[var(--accent)]"
+                          : "text-[var(--text-secondary)] border-transparent"
                       }`}
                     >
                       <span className={`w-2 h-2 rounded-full ${isSelected ? "bg-[#080a0f]" : "bg-[var(--accent)]"}`} />
@@ -179,10 +168,10 @@ export default function SchemaExplorer() {
                   <button
                     key={table.id}
                     onClick={() => setSelectedTable(table)}
-                    className={`w-full p-4 rounded-xl text-left border transition-all duration-200 cursor-pointer ${
+                    className={`w-full py-3 pl-4 pr-1 text-left border-l-2 border-b border-[var(--border)] transition-colors duration-200 cursor-pointer ${
                       isSelected
-                        ? "bg-[var(--surface-2)] border-[var(--accent)] shadow-[0_0_20px_rgba(0,245,160,0.12)]"
-                        : "bg-[var(--surface-1)] border-[var(--border)] hover:border-[var(--border-hover)]"
+                        ? "border-l-[var(--accent)]"
+                        : "border-l-transparent hover:border-l-[var(--border-hover)]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -190,7 +179,7 @@ export default function SchemaExplorer() {
                         <span className={`w-2 h-2 rounded-full ${isSelected ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`} />
                         {table.name}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text-tertiary)] uppercase">
+                      <span className="text-[10px] font-mono text-[var(--text-tertiary)] uppercase">
                         {table.fields.length} cols
                       </span>
                     </div>
@@ -201,8 +190,8 @@ export default function SchemaExplorer() {
                 );
               })}
 
-              <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)] mt-4 shadow-sm">
-                <span className="text-[var(--accent)] font-bold block mb-1">Database Principles:</span>
+              <div className="mt-6 pt-4 border-t border-[var(--border)] text-[11px] font-mono leading-relaxed text-[var(--text-secondary)]">
+                <span className="text-[var(--accent)] block mb-2 uppercase tracking-[0.18em] text-[10px]">Principles</span>
                 • 3NF normalized structures<br />
                 • Explicit FK cascading rules<br />
                 • Queries written so lists do not fan out into N+1
@@ -210,7 +199,7 @@ export default function SchemaExplorer() {
             </div>
 
             {/* Right: Table Inspector Schema */}
-            <div className="lg:col-span-8 p-5 sm:p-8 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] backdrop-blur-xl shadow-2xl">
+            <div className="lg:col-span-8 p-5 sm:p-8 border border-[var(--border)]">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
                 <div>
                   <h3 className="text-lg font-mono font-bold text-[var(--text-primary)] flex items-center gap-3">
@@ -220,7 +209,7 @@ export default function SchemaExplorer() {
                     {selectedTable.comment}
                   </p>
                 </div>
-                <span className="px-3 py-1 rounded-md bg-[var(--surface-2)] text-[var(--accent-cyan)] font-mono text-xs border border-[var(--border)]">
+                <span className="px-3 py-1 bg-[var(--surface-2)] text-[var(--accent-cyan)] font-mono text-xs border border-[var(--border)]">
                   InnoDB Engine · UTF8MB4
                 </span>
               </div>
@@ -256,7 +245,7 @@ export default function SchemaExplorer() {
                         <td className="py-3">
                           {field.constraint ? (
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              className={`px-2 py-0.5 text-[10px] font-bold ${
                                 field.constraint === "PK"
                                   ? "bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30"
                                   : field.constraint === "FK"
@@ -286,7 +275,7 @@ export default function SchemaExplorer() {
               </div>
 
               {/* Indexing Footnote */}
-              <div className="mt-6 p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-start gap-3">
+              <div className="mt-6 p-4 rounded-none bg-[var(--surface-2)] border border-[var(--border)] flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full bg-[var(--accent)] mt-1.5 shrink-0" />
                 <div className="text-xs font-mono">
                   <span className="text-[var(--text-primary)] font-bold">Why it is indexed this way:</span>
@@ -301,7 +290,7 @@ export default function SchemaExplorer() {
 
         {/* Tab 2: DDD Layer Separation */}
         {activeTab === "architecture" && (
-          <div className="p-8 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] backdrop-blur-xl shadow-2xl">
+          <div className="p-8 rounded-none bg-[var(--surface-1)] border border-[var(--border)]">
             <div className="max-w-3xl mb-8">
               <h3 className="text-xl font-mono font-bold text-[var(--text-primary)]">
                 The Inverted Dependency Rule (Clean Architecture)
@@ -312,7 +301,7 @@ export default function SchemaExplorer() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="p-5 rounded-xl bg-[var(--surface-2)] border border-[var(--accent)] shadow-[0_0_20px_rgba(0,245,160,0.1)]">
+              <div className="p-5 rounded-none bg-[var(--surface-2)] border border-[var(--accent)]">
                 <span className="text-[10px] font-mono text-[var(--accent)] uppercase font-bold block mb-1">
                   LAYER 1 // CORE
                 </span>
@@ -322,7 +311,7 @@ export default function SchemaExplorer() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-xl bg-[var(--surface-2)] border border-[var(--accent-cyan)]">
+              <div className="p-5 rounded-none bg-[var(--surface-2)] border border-[var(--accent-cyan)]">
                 <span className="text-[10px] font-mono text-[var(--accent-cyan)] uppercase font-bold block mb-1">
                   LAYER 2 // LOGIC
                 </span>
@@ -332,7 +321,7 @@ export default function SchemaExplorer() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+              <div className="p-5 rounded-none bg-[var(--surface-2)] border border-[var(--border)]">
                 <span className="text-[10px] font-mono text-purple-400 uppercase font-bold block mb-1">
                   LAYER 3 // ADAPTERS
                 </span>
@@ -342,7 +331,7 @@ export default function SchemaExplorer() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+              <div className="p-5 rounded-none bg-[var(--surface-2)] border border-[var(--border)]">
                 <span className="text-[10px] font-mono text-orange-400 uppercase font-bold block mb-1">
                   LAYER 4 // DRIVERS
                 </span>
@@ -357,7 +346,7 @@ export default function SchemaExplorer() {
 
         {/* Tab 3: Clean Code Sample */}
         {activeTab === "code" && (
-          <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] backdrop-blur-xl font-mono text-xs shadow-2xl">
+          <div className="p-6 sm:p-8 rounded-none bg-[var(--surface-2)] border border-[var(--border)] backdrop-blur-xl font-mono text-xs">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border)] text-[var(--text-tertiary)]">
               <span className="text-[var(--accent)] font-bold">src/Domain/Order/Entity/OrderAggregate.php</span>
               <span>Pure PHP · Zero Framework Dependency</span>

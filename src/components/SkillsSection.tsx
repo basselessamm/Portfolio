@@ -11,124 +11,88 @@ export default function SkillsSection({
   skills?: SkillsData;
   projects?: Project[];
 }) {
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [active, setActive] = useState<string | null>(null);
 
   const categories = [
-    { label: "Back-End & Architecture", items: skills.backend },
+    { label: "Back-end & architecture", items: skills.backend },
     { label: "Languages", items: skills.languages },
-    { label: "Databases & Storage", items: skills.databases },
-    { label: "DevOps & Infrastructure", items: skills.devops },
-    { label: "Front-End", items: skills.frontend },
-    { label: "Architecture & Security", items: skills.other },
+    { label: "Databases & storage", items: skills.databases },
+    { label: "DevOps & infrastructure", items: skills.devops },
+    { label: "Front-end", items: skills.frontend },
+    { label: "Architecture & security", items: skills.other },
   ];
 
-  // Helper to check if a project uses the hovered skill
-  const isProjectActive = (projectStack: readonly string[]) => {
-    if (!hoveredSkill) return false;
-    return projectStack.some(tech => 
-      tech.toLowerCase() === hoveredSkill.toLowerCase() ||
-      (hoveredSkill === "PHP" && tech === "Native PHP") ||
-      (hoveredSkill === "SQL" && tech.includes("SQL"))
+  const uses = (stack: readonly string[]) => {
+    if (!active) return false;
+    return stack.some(
+      (tech) =>
+        tech.toLowerCase() === active.toLowerCase() ||
+        (active === "PHP" && tech === "Native PHP") ||
+        (active === "SQL" && tech.includes("SQL")),
     );
   };
 
-  return (
-    <section id="skills" className="py-24 md:py-32 px-6 border-t border-[var(--border)] relative overflow-hidden bg-[var(--background)]">
-      
-      {/* Background interaction glow */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--accent)]/10 rounded-full blur-[140px] pointer-events-none transition-opacity duration-700"
-        style={{ opacity: hoveredSkill ? 0.8 : 0.2 }}
-      />
+  const matches = active ? projects.filter((p) => uses(p.stack)).length : 0;
 
-      <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-16">
-        
-        {/* Left Side: The Skills (The Matrix) */}
+  return (
+    <section
+      id="skills"
+      className="relative overflow-hidden bg-[var(--background)] border-t border-[var(--border)] py-24 md:py-32 px-6"
+    >
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
         <div className="lg:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
-            className="mb-12"
           >
-            <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-3">
+            <span className="text-[10px] font-mono tracking-[0.24em] uppercase text-[var(--accent)] block mb-4">
               Skills
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
-              Where each tool is used
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
+              Where each tool has actually run
             </h2>
-            <p className="mt-4 text-xs sm:text-sm font-mono text-[var(--text-tertiary)] uppercase tracking-wider">
-              <span className="hidden sm:inline">Hover over</span>
-              <span className="inline sm:hidden">Tap</span> a technology to trace its real-world production application
+            <p className="mt-4 text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-tertiary)]">
+              {active
+                ? `${active} — in ${matches} of ${projects.length} systems`
+                : "Pick a technology to see the systems that use it"}
             </p>
           </motion.div>
 
-          {/* Mobile Instant Trace Feedback HUD */}
-          {hoveredSkill && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="lg:hidden mb-8 p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--accent)] shadow-xl flex items-center justify-between gap-3"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] animate-pulse shrink-0 shadow-[0_0_10px_var(--accent)]" />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono uppercase text-[var(--text-tertiary)]">
-                      Active Filter:
-                    </span>
-                    <span className="text-xs font-mono font-bold text-[var(--accent)] truncate">
-                      {hoveredSkill}
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-mono text-[var(--text-secondary)]">
-                    Used in {projects.filter((p) => isProjectActive(p.stack)).length} projects
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setHoveredSkill(null)}
-                className="px-2.5 py-1 text-[10px] font-mono text-[var(--text-tertiary)] hover:text-[var(--text-primary)] border border-[var(--border)] rounded-md cursor-pointer"
-              >
-                Clear ✕
-              </button>
-            </motion.div>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 sm:gap-y-10">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
             {categories.map((cat, idx) => (
               <motion.div
                 key={cat.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
+                transition={{ duration: 0.45, delay: idx * 0.04 }}
               >
-                <h3 className="text-xs font-mono tracking-widest uppercase text-[var(--accent-cyan)] mb-3 sm:mb-4 pb-2 border-b border-[var(--border)] flex items-center justify-between">
+                <h3 className="flex items-baseline justify-between border-b border-[var(--border)] pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-secondary)]">
                   <span>{cat.label}</span>
-                  <span className="text-[10px] text-[var(--text-tertiary)]">{cat.items.length}</span>
+                  <span className="text-[var(--text-tertiary)] tabular-nums">{cat.items.length}</span>
                 </h3>
-                <ul className="flex flex-wrap gap-2">
+                <ul className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2">
                   {cat.items.map((skill) => {
-                    const isHovered = hoveredSkill === skill;
+                    const on = active === skill;
                     return (
                       <li key={skill}>
                         <button
                           type="button"
-                          onClick={() => setHoveredSkill(hoveredSkill === skill ? null : skill)}
-                          onMouseEnter={() => setHoveredSkill(skill)}
-                          onMouseLeave={() => setHoveredSkill(null)}
-                          onFocus={() => setHoveredSkill(skill)}
-                          onBlur={() => setHoveredSkill(null)}
+                          aria-pressed={on}
+                          onClick={() => setActive(on ? null : skill)}
+                          onMouseEnter={() => setActive(skill)}
+                          onMouseLeave={() => setActive(null)}
+                          onFocus={() => setActive(skill)}
+                          onBlur={() => setActive(null)}
                           style={{ touchAction: "manipulation" }}
-                          className={`text-xs font-mono tracking-wider px-3 sm:px-3.5 py-1.5 rounded-lg border transition-all duration-200 cursor-pointer active:scale-95 ${
-                            isHovered
-                              ? "border-[var(--accent)] bg-[var(--accent)] text-[#080a0f] font-bold scale-105 shadow-[0_0_20px_rgba(0,245,160,0.4)]"
-                              : hoveredSkill
-                              ? "border-[var(--border)] text-[var(--text-tertiary)] opacity-35"
-                              : "border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50 hover:text-[var(--text-primary)] shadow-sm"
+                          className={`text-[12px] leading-none pb-1 border-b transition-colors duration-150 cursor-pointer ${
+                            on
+                              ? "text-[var(--accent)] border-[var(--accent)]"
+                              : active
+                                ? "text-[var(--text-tertiary)] border-transparent hover:text-[var(--text-primary)]"
+                                : "text-[var(--text-secondary)] border-transparent hover:text-[var(--text-primary)] hover:border-[var(--border)]"
                           }`}
                         >
                           {skill}
@@ -142,53 +106,41 @@ export default function SkillsSection({
           </div>
         </div>
 
-        {/* Right Side: The Projects Graph (The Proof) */}
-        <div className="lg:col-span-5 relative">
-          <div className="sticky top-28 p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] backdrop-blur-xl shadow-2xl">
-            <div className="flex items-center justify-between mb-6 border-b border-[var(--border)] pb-3">
-              <h3 className="text-xs font-mono tracking-widest uppercase text-[var(--text-primary)] font-bold">
-                Used in
-              </h3>
-              {hoveredSkill && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30 font-bold">
-                  MATCHING: {hoveredSkill}
-                </span>
-              )}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-24">
+            <div className="flex items-baseline justify-between border-b border-[var(--border)] pb-2 font-mono text-[10px] uppercase tracking-[0.2em]">
+              <span className="text-[var(--text-secondary)]">Used in</span>
+              <span className={active ? "text-[var(--accent)]" : "text-[var(--text-tertiary)]"}>
+                {active ? active : `${projects.length} systems`}
+              </span>
             </div>
-            
-            <div className="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
-              {projects.map((project, i) => {
-                const active = isProjectActive(project.stack);
-                
+
+            <ul className="max-h-[26rem] overflow-y-auto">
+              {projects.map((project) => {
+                const on = uses(project.stack);
                 return (
-                  <div 
-                    key={i}
-                    className={`p-3.5 rounded-xl border transition-all duration-300 ${
-                      active 
-                        ? "border-[var(--accent)] bg-[var(--surface-2)] shadow-[0_0_25px_rgba(0,245,160,0.15)] scale-[1.02]" 
-                        : hoveredSkill
-                        ? "border-[var(--border)] bg-[var(--surface-1)]/40 opacity-30"
-                        : "border-[var(--border)] bg-[var(--surface-2)]/60 opacity-80"
+                  <li
+                    key={project.title}
+                    className={`flex items-baseline justify-between gap-4 border-b border-[var(--border)] py-3 transition-opacity duration-200 ${
+                      active && !on ? "opacity-30" : "opacity-100"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className={`w-2 h-2 rounded-full transition-colors duration-300 shrink-0 ${active ? "bg-[var(--accent)] shadow-[0_0_8px_#00f5a0]" : "bg-[var(--border)]"}`} />
-                        <h4 className={`text-xs font-bold truncate transition-colors duration-300 ${active ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}>
-                          {project.title}
-                        </h4>
-                      </div>
-                      <span className="text-[9px] font-mono text-[var(--text-tertiary)] uppercase shrink-0">
-                        {project.category === "secondary" ? "Mobile/Frontend" : "Core Backend"}
-                      </span>
-                    </div>
-                  </div>
+                    <span
+                      className={`text-[12px] truncate transition-colors ${
+                        on ? "text-[var(--accent)]" : "text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {project.title}
+                    </span>
+                    <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--text-tertiary)]">
+                      {project.category === "secondary" ? "Mobile / front-end" : "Core back-end"}
+                    </span>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ import { EDUCATION as DEFAULT_EDUCATION, Education } from "@/lib/data";
 
 export default function EducationSection({ education = DEFAULT_EDUCATION }: { education?: Education[] }) {
   return (
-    <section id="education" className="py-24 md:py-32 px-6 border-t border-[var(--border)] relative overflow-hidden bg-[var(--background)]">
+    <section id="education" className="py-20 md:py-28 px-6 border-t border-[var(--border)] relative overflow-hidden bg-[var(--background)]">
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Section header */}
         <motion.div
@@ -13,18 +13,18 @@ export default function EducationSection({ education = DEFAULT_EDUCATION }: { ed
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-10"
         >
-          <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-3">
-            Academic & Professional Background //
+          <span className="text-[10px] font-mono tracking-[0.24em] uppercase text-[var(--accent)] block mb-4">
+            Education & certifications
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
             Education & Certifications
           </h2>
         </motion.div>
 
         {/* Education items */}
-        <div className="space-y-6">
+        <div className="space-y-8">
           {education.map((edu, idx) => (
             <motion.div
               key={edu.institution}
@@ -32,10 +32,10 @@ export default function EducationSection({ education = DEFAULT_EDUCATION }: { ed
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="p-5 sm:p-8 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] backdrop-blur-xl shadow-xl hover:border-[var(--accent)]/30 transition-all duration-300 grid grid-cols-1 md:grid-cols-[140px_1fr] gap-3 sm:gap-4 md:gap-8 items-start"
+              className="border-t border-[var(--border)] pt-6 grid grid-cols-1 md:grid-cols-[140px_1fr] gap-3 sm:gap-4 md:gap-8 items-start"
             >
               {/* Year */}
-              <div className="px-3.5 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--accent)] font-mono font-bold text-sm inline-block self-start shadow-sm">
+              <div className="font-mono text-[var(--accent)] text-sm tabular-nums">
                 {edu.year}
               </div>
 
