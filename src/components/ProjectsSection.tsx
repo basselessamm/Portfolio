@@ -50,7 +50,6 @@ export default function ProjectsSection({ projects = DEFAULT_PROJECTS }: { proje
             key={project.title}
             project={project}
             number={idx + 2}
-            originalIndex={idx + 1}
             open={open === project.title}
             onToggle={() => setOpen(open === project.title ? null : project.title)}
           />
@@ -122,7 +121,7 @@ function Feature({ project }: { project: Project }) {
             <img
               src={project.image}
               alt={project.imageAlt || project.title}
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-top [filter:brightness(1.18)_contrast(1.02)]"
             />
           )}
           {shot === "diagram" && (
@@ -168,13 +167,11 @@ function Feature({ project }: { project: Project }) {
 function Row({
   project,
   number,
-  originalIndex,
   open,
   onToggle,
 }: {
   project: Project;
   number: number;
-  originalIndex: number;
   open: boolean;
   onToggle: () => void;
 }) {
@@ -187,7 +184,7 @@ function Row({
         onClick={onToggle}
         aria-expanded={open}
         style={{ touchAction: "manipulation" }}
-        className="group w-full text-left grid grid-cols-[2.25rem_minmax(0,1fr)_auto] sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,14rem)_auto] items-baseline gap-x-4 md:gap-x-6 gap-y-1 py-6 md:py-7 cursor-pointer"
+        className="group w-full text-left grid grid-cols-[2.25rem_minmax(0,1fr)_auto] sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,16rem)_auto] items-baseline gap-x-4 md:gap-x-6 gap-y-1 py-6 md:py-7 cursor-pointer"
       >
         <span
           className={`font-mono text-[11px] tabular-nums transition-colors ${
@@ -211,7 +208,7 @@ function Row({
         </span>
 
         <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-tertiary)] truncate">
-          {project.stack.slice(0, 3).join(" · ")}
+          {project.stack.slice(0, 2).join(" · ")}
         </span>
 
         <span
@@ -283,11 +280,34 @@ function Row({
                 </div>
               </div>
 
-              <div className="relative aspect-square w-full max-w-md border border-[var(--border)] bg-[var(--surface-1)]">
-                <div className="absolute inset-0 bg-[linear-gradient(var(--grid-color)_1px,transparent_1px),linear-gradient(90deg,var(--grid-color)_1px,transparent_1px)] bg-[size:28px_28px]" />
-                <div className="relative z-10 h-full w-full p-4">
-                  <ArchitectureDiagram projectIndex={originalIndex} project={project} />
-                </div>
+              <div className="w-full max-w-md">
+                {project.image && (
+                  <figure className="mb-6 border border-[var(--border)] overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt || project.title}
+                      loading="lazy"
+                      className="block w-full h-52 object-cover object-top"
+                    />
+                  </figure>
+                )}
+                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-tertiary)] mb-2">
+                  Built from
+                </span>
+                <ul>
+                  {project.stack.map((tech, i) => (
+                    <li
+                      key={tech}
+                      className="flex items-baseline justify-between gap-4 border-b border-[var(--border)] py-2.5"
+                    >
+                      <span className="font-mono text-[10px] text-[var(--text-tertiary)] tabular-nums">
+                        L.{i + 1}
+                      </span>
+                      <span className="text-[12px] text-[var(--text-primary)]">{tech}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </motion.div>
