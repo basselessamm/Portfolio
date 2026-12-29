@@ -230,7 +230,7 @@ function Row({
             transition={{ duration: 0.45, ease }}
             className="overflow-hidden"
           >
-            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] gap-8 lg:gap-14 pb-12 pt-2 pl-10 sm:pl-12">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] gap-8 lg:gap-14 pb-12 pt-2 pl-0 sm:pl-12">
               <div>
                 <p className="text-[13px] md:text-sm leading-relaxed text-[var(--text-secondary)]">
                   {project.problem}
