@@ -24,7 +24,7 @@ export default function Navbar({ identity = DEFAULT_IDENTITY }: { identity?: Ide
         className={`pointer-events-auto max-w-5xl w-full flex items-center justify-between px-5 sm:px-7 py-3 rounded-2xl transition-all duration-300 ${
           scrolled
             ? "bg-[var(--nav-bg)] backdrop-blur-xl border border-[var(--nav-border)] shadow-[var(--nav-shadow)]"
-            : "bg-[var(--nav-bg)]/60 backdrop-blur-md border border-[var(--nav-border)]"
+            : "nav-dark bg-[var(--nav-bg)]/60 backdrop-blur-md border border-[var(--nav-border)]"
         }`}
       >
         {/* Brand / Name */}
