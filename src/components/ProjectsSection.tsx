@@ -1,79 +1,58 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 import { PROJECTS as DEFAULT_PROJECTS, Project } from "@/lib/data";
 import ArchitectureDiagram from "./ArchitectureDiagram";
 
-export default function ProjectsSection({ projects = DEFAULT_PROJECTS }: { projects?: Project[] }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [filter, setFilter] = useState<"all" | "core" | "secondary">("all");
+const ease = [0.16, 1, 0.3, 1] as const;
 
-  const filteredProjects = projects.filter((p) => {
-    if (filter === "core") return p.category === "core" || !p.category;
-    if (filter === "secondary") return p.category === "secondary";
-    return true;
-  });
+export default function ProjectsSection({ projects = DEFAULT_PROJECTS }: { projects?: Project[] }) {
+  const [feature, ...rest] = projects;
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section id="projects" className="relative z-10 bg-[var(--background)] pt-32">
-      <div className="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div>
-          <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-3">
-            Projects
-          </span>
-          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            Selected Systems
-          </h2>
-          <p className="mt-4 text-sm text-[var(--text-secondary)] max-w-xl leading-relaxed">
-            The first three are live and in use. The rest are code, with the diagram on the right showing how each one is put together.
-          </p>
-        </div>
-
-        {/* Filter Category Tabs */}
-        <div className="overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
-          <div className="inline-flex flex-nowrap gap-2 p-1.5 bg-[var(--surface-1)] border border-[var(--border)] rounded-xl font-mono text-xs shadow-lg min-w-full sm:min-w-0">
-            <button
-              onClick={() => setFilter("all")}
-              className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                filter === "all"
-                  ? "bg-[var(--accent)] text-[#080a0f] font-bold shadow-md"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              All Systems ({projects.length})
-            </button>
-            <button
-              onClick={() => setFilter("core")}
-              className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                filter === "core"
-                  ? "bg-emerald-500 text-[#080a0f] font-bold shadow-md"
-                  : "text-[var(--text-secondary)] hover:text-emerald-400"
-              }`}
-            >
-              Core PHP / Laravel ({projects.filter((p) => p.category === "core" || !p.category).length})
-            </button>
-            <button
-              onClick={() => setFilter("secondary")}
-              className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                filter === "secondary"
-                  ? "bg-cyan-500 text-[#080a0f] font-bold shadow-md"
-                  : "text-[var(--text-secondary)] hover:text-cyan-300"
-              }`}
-            >
-              Secondary Track ({projects.filter((p) => p.category === "secondary").length})
-            </button>
+    <section id="projects" className="relative z-10 bg-[var(--background)]">
+      <div className="max-w-6xl mx-auto px-6 pt-24 md:pt-32">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-[var(--border)] pb-8">
+          <div>
+            <span className="text-[10px] font-mono tracking-[0.24em] uppercase text-[var(--accent)] block mb-4">
+              Selected work · {projects.length} systems
+            </span>
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[0.95] text-[var(--text-primary)]">
+              Software that
+              <br />
+              keeps a business open.
+            </h2>
           </div>
+          <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
+            One product I sell and run, then the rest of the code. Each one opens: what it had to get
+            right, and how it is put together.
+          </p>
         </div>
       </div>
 
-      <div className="relative" ref={containerRef}>
-        {filteredProjects.map((project, idx) => (
-          <ProjectCard
+      {/* The one that earns the full screen. */}
+      {feature && <Feature project={feature} />}
+
+      <div className="max-w-6xl mx-auto px-6 pb-24 md:pb-32">
+        <div className="flex items-baseline justify-between border-b border-[var(--border)] py-5">
+          <span className="text-[10px] font-mono tracking-[0.24em] uppercase text-[var(--text-tertiary)]">
+            The rest of the work
+          </span>
+          <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-[var(--text-tertiary)] hidden sm:block">
+            Open a row
+          </span>
+        </div>
+
+        {rest.map((project, idx) => (
+          <Row
             key={project.title}
             project={project}
-            idx={idx}
-            total={filteredProjects.length}
+            number={idx + 2}
+            originalIndex={idx + 1}
+            open={open === project.title}
+            onToggle={() => setOpen(open === project.title ? null : project.title)}
           />
         ))}
       </div>
@@ -81,210 +60,239 @@ export default function ProjectsSection({ projects = DEFAULT_PROJECTS }: { proje
   );
 }
 
-function ProjectCard({ project, idx, total }: { project: Project; idx: number; total: number }) {
-  const spacerRef = useRef<HTMLDivElement>(null);
-  const [mobileView, setMobileView] = useState<"spec" | "diagram">("spec");
-
-  const { scrollYProgress } = useScroll({
-    target: spacerRef,
-    offset: ["start end", "start start"],
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
-  const isSecondary = project.category === "secondary";
+function Feature({ project }: { project: Project }) {
+  const [shot, setShot] = useState<"image" | "diagram">("image");
 
   return (
-    <>
-      {/* Mobile Flow Card (< lg) & Desktop Sticky Scrollytelling Card (>= lg) */}
-      <motion.div
-        style={{ zIndex: idx }}
-        className="relative lg:sticky lg:top-[92px] w-full mb-8 sm:mb-12 lg:mb-0 lg:h-[calc(100vh_-_100px)] lg:flex lg:items-center lg:justify-center lg:py-4 lg:px-6"
-      >
-        <div
-          className={`w-full lg:w-auto bg-[var(--surface-1)] border rounded-2xl sm:rounded-3xl shadow-xl lg:shadow-2xl backdrop-blur-xl lg:absolute lg:inset-x-4 lg:top-0 lg:bottom-0 lg:overflow-hidden ${
-            isSecondary
-              ? "border-cyan-500/25 shadow-[0_20px_50px_rgba(0,217,245,0.08)]"
-              : "border-[var(--border)] hover:border-[var(--accent)]/40 shadow-[var(--card-shadow)]"
-          }`}
-        >
-          {/* Card Header */}
-          <div className="flex justify-between items-center px-4 py-3.5 sm:px-8 sm:py-5 border-b border-[var(--border)] lg:border-b-0 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:h-20 lg:px-12 lg:z-20 lg:pointer-events-none lg:bg-gradient-to-b lg:from-[var(--surface-1)] lg:via-[var(--surface-1)]/95 lg:to-transparent">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <span className="text-xs sm:text-sm font-mono font-bold text-[var(--accent)]">
-                SYS.{String(idx + 1).padStart(3, "0")}
-              </span>
-
-              {/* Specialization Distinction Badge */}
-              {isSecondary ? (
-                <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-[9px] sm:text-[10px] font-mono tracking-wider rounded-full uppercase font-medium">
-                  Secondary Track
-                </span>
-              ) : (
-                <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[9px] sm:text-[10px] font-mono tracking-wider rounded-full uppercase font-medium">
-                  Core PHP / Laravel
-                </span>
-              )}
-            </div>
-
-            {/* Mobile View Switcher (Specs vs Architecture Diagram) */}
-            <div className="flex lg:hidden items-center p-0.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] pointer-events-auto shadow-sm">
-              <button
-                type="button"
-                onClick={() => setMobileView("spec")}
-                className={`px-3 py-1 rounded-md text-[10px] font-mono font-bold transition-all cursor-pointer ${
-                  mobileView === "spec"
-                    ? "bg-[var(--accent)] text-[#080a0f] shadow-sm"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                Specs
-              </button>
-              <button
-                type="button"
-                onClick={() => setMobileView("diagram")}
-                className={`px-3 py-1 rounded-md text-[10px] font-mono font-bold transition-all cursor-pointer ${
-                  mobileView === "diagram"
-                    ? "bg-[var(--accent-cyan)] text-[#080a0f] shadow-sm"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                Diagram
-              </button>
-            </div>
-
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-tertiary)] hidden lg:block">
-              {project.role}
-            </span>
+    <div className="mt-14 md:mt-20 border-y border-[var(--border)]">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+        <div className="px-6 py-12 md:py-16 lg:px-10 lg:py-20 flex flex-col justify-between gap-10">
+          <div className="flex items-baseline gap-4 font-mono text-[10px] uppercase tracking-[0.2em]">
+            <span className="text-[var(--accent)]">01</span>
+            <span className="text-[var(--text-secondary)]">{project.categoryLabel ?? "Live product"}</span>
+            <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          {/* Content Grid */}
-          <div className="p-5 sm:p-8 lg:p-0 lg:absolute lg:inset-0 lg:pt-20 grid grid-cols-1 lg:grid-cols-2">
-            {/* Left Side: Specs Window (Natural Flow on Mobile, Native Scroll on Desktop) */}
-            <div className={`lg:relative lg:overflow-y-auto lg:overscroll-contain lg:p-12 lg:h-full ${
-              mobileView === "spec" ? "block" : "hidden lg:block"
-            }`}>
-              <div className="flex flex-col justify-between pb-4 lg:pb-8">
-                <div className="space-y-5 sm:space-y-6">
-                  {project.image && (
-                    <figure className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={project.image}
-                        alt={project.imageAlt || project.title}
-                        loading="lazy"
-                        className="block w-full h-auto"
-                      />
-                    </figure>
-                  )}
+          <div>
+            <h3 className="text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold tracking-[-0.03em] leading-[0.98] text-[var(--text-primary)]">
+              {project.title}
+            </h3>
+            <p className="mt-6 text-sm md:text-[15px] leading-relaxed text-[var(--text-secondary)] max-w-xl">
+              {project.problem}
+            </p>
+            <p className="mt-4 text-sm md:text-[15px] leading-relaxed text-[var(--text-primary)] max-w-xl">
+              {project.solution}
+            </p>
+          </div>
 
-                  <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                    {project.title}
-                  </h3>
+          <div>
+            <ul className="space-y-2.5">
+              {project.keyDecisions.map((d) => (
+                <li
+                  key={d}
+                  className="text-[13px] leading-relaxed text-[var(--text-secondary)] pl-4 border-l border-[var(--border)]"
+                >
+                  {d}
+                </li>
+              ))}
+            </ul>
 
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {project.problem}
-                  </p>
-
-                  <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
-                    {project.solution}
-                  </p>
-
-                  <ul className="space-y-2">
-                    {project.keyDecisions.map((decision, i) => (
-                      <li
-                        key={i}
-                        className="text-xs text-[var(--text-secondary)] pl-3 border-l-2 border-[var(--accent)]/40 flex items-start gap-2"
-                      >
-                        <span>{decision}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-6 border-t border-[var(--border)] mt-6 space-y-4">
-                  <div>
-                    <span className="text-[10px] font-mono tracking-widest uppercase text-[var(--text-tertiary)] block mb-2">
-                      Stack
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className={`text-[10px] font-mono tracking-wider px-3 py-1 rounded-md border ${
-                            isSecondary
-                              ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
-                              : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)]"
-                          }`}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* External Project Links (GitHub & Live Demo) */}
-                  {(project.githubUrl || project.liveUrl || project.privateSource) && (
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-medium border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 hover:text-[var(--accent)] transition-all shadow-sm group"
-                        >
-                          <svg className="w-3.5 h-3.5 fill-current opacity-70 group-hover:opacity-100" viewBox="0 0 24 24">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                          </svg>
-                          <span>GitHub Repo ↗</span>
-                        </a>
-                      )}
-
-                      {project.privateSource && !project.githubUrl && (
-                        <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-tertiary)]">
-                          Private source
-                        </span>
-                      )}
-
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-bold border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400 transition-all shadow-sm shadow-cyan-500/10"
-                        >
-                          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                          <span>Live site ↗</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Side: Visual Diagram */}
-            <div className={`relative border-t lg:border-t-0 lg:border-l border-[var(--border)] bg-[var(--surface-2)]/60 min-h-[380px] lg:min-h-0 lg:h-full items-center justify-center p-4 sm:p-6 lg:p-12 overflow-hidden ${
-              mobileView === "diagram" ? "flex" : "hidden lg:flex"
-            }`}>
-              <div className="absolute inset-0 bg-[linear-gradient(var(--grid-color)_1px,transparent_1px),linear-gradient(90deg,var(--grid-color)_1px,transparent_1px)] bg-[size:32px_32px]" />
-
-              <div className="w-full max-w-md aspect-square relative z-10">
-                <ArchitectureDiagram projectIndex={idx} project={project} />
-              </div>
+            <div className="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <span className="text-[var(--text-tertiary)]">
+                {project.role} · {project.stack.join(" · ")}
+              </span>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ touchAction: "manipulation" }}
+                  className="text-[var(--text-primary)] border-b border-[var(--accent)]/60 hover:border-[var(--accent)] pb-1 transition-colors"
+                >
+                  See it running ↗
+                </a>
+              )}
             </div>
           </div>
         </div>
-      </motion.div>
 
-      {/* Desktop spacer only: Hidden on mobile so cards flow naturally without giant empty gaps */}
-      <div
-        ref={spacerRef}
-        className={
-          idx === total - 1
-            ? "hidden lg:block h-[40vh] w-full pointer-events-none"
-            : "hidden lg:block h-[100vh] w-full pointer-events-none"
-        }
-      />
-    </>
+        <div className="relative bg-[#05070a] min-h-[52svh] lg:min-h-[80svh] border-t lg:border-t-0 lg:border-l border-[var(--border)]">
+          {project.image && shot === "image" && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={project.image}
+              alt={project.imageAlt || project.title}
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          )}
+          {shot === "diagram" && (
+            <div className="absolute inset-0 flex items-center justify-center p-6 md:p-12">
+              <div className="absolute inset-0 bg-[linear-gradient(var(--grid-color)_1px,transparent_1px),linear-gradient(90deg,var(--grid-color)_1px,transparent_1px)] bg-[size:32px_32px]" />
+              <div className="relative z-10 w-full max-w-md aspect-square">
+                <ArchitectureDiagram projectIndex={0} project={project} />
+              </div>
+            </div>
+          )}
+
+          <div className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-4 bg-gradient-to-t from-[#05070a] via-[#05070a]/80 to-transparent px-5 pt-16 pb-5 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <span className="text-white/50">{shot === "image" ? "Live admin dashboard" : "Request path"}</span>
+            <div className="flex gap-5">
+              <button
+                type="button"
+                onClick={() => setShot("image")}
+                style={{ touchAction: "manipulation" }}
+                className={`pb-1 border-b transition-colors cursor-pointer ${
+                  shot === "image" ? "text-white border-white" : "text-white/40 border-transparent hover:text-white/70"
+                }`}
+              >
+                Screen
+              </button>
+              <button
+                type="button"
+                onClick={() => setShot("diagram")}
+                style={{ touchAction: "manipulation" }}
+                className={`pb-1 border-b transition-colors cursor-pointer ${
+                  shot === "diagram" ? "text-white border-white" : "text-white/40 border-transparent hover:text-white/70"
+                }`}
+              >
+                Inside
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Row({
+  project,
+  number,
+  originalIndex,
+  open,
+  onToggle,
+}: {
+  project: Project;
+  number: number;
+  originalIndex: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const heavy = project.category !== "secondary";
+
+  return (
+    <div className="border-b border-[var(--border)]">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        style={{ touchAction: "manipulation" }}
+        className="group w-full text-left grid grid-cols-[2.25rem_minmax(0,1fr)_auto] sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,14rem)_auto] items-baseline gap-x-4 md:gap-x-6 gap-y-1 py-6 md:py-7 cursor-pointer"
+      >
+        <span
+          className={`font-mono text-[11px] tabular-nums transition-colors ${
+            open ? "text-[var(--accent)]" : "text-[var(--text-tertiary)] group-hover:text-[var(--accent)]"
+          }`}
+        >
+          {String(number).padStart(2, "0")}
+        </span>
+
+        <span className="min-w-0">
+          <span
+            className={`block font-semibold tracking-[-0.02em] transition-colors ${
+              heavy ? "text-xl md:text-3xl" : "text-base md:text-xl"
+            } ${open ? "text-[var(--accent)]" : "text-[var(--text-primary)] group-hover:text-[var(--accent)]"}`}
+          >
+            {project.title}
+          </span>
+          <span className="mt-1.5 block truncate text-[11px] md:text-xs text-[var(--text-tertiary)]">
+            {project.role}
+          </span>
+        </span>
+
+        <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-tertiary)] truncate">
+          {project.stack.slice(0, 3).join(" · ")}
+        </span>
+
+        <span
+          className={`font-mono text-sm transition-transform duration-300 ${
+            open ? "rotate-45 text-[var(--accent)]" : "text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)]"
+          }`}
+        >
+          +
+        </span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="body"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.45, ease }}
+            className="overflow-hidden"
+          >
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] gap-8 lg:gap-14 pb-12 pt-2 pl-10 sm:pl-12">
+              <div>
+                <p className="text-[13px] md:text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {project.problem}
+                </p>
+                <p className="mt-3 text-[13px] md:text-sm leading-relaxed text-[var(--text-primary)]">
+                  {project.solution}
+                </p>
+
+                <ul className="mt-6 space-y-2">
+                  {project.keyDecisions.map((d) => (
+                    <li
+                      key={d}
+                      className="text-[12px] leading-relaxed text-[var(--text-secondary)] pl-4 border-l border-[var(--border)]"
+                    >
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 flex flex-wrap items-baseline gap-x-7 gap-y-3 font-mono text-[10px] uppercase tracking-[0.16em]">
+                  <span className="text-[var(--text-tertiary)]">{project.stack.join(" · ")}</span>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ touchAction: "manipulation" }}
+                      className="text-[var(--text-primary)] border-b border-[var(--accent)]/60 hover:border-[var(--accent)] pb-1 transition-colors"
+                    >
+                      Live ↗
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ touchAction: "manipulation" }}
+                      className="text-[var(--text-secondary)] border-b border-[var(--border)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] pb-1 transition-colors"
+                    >
+                      Source ↗
+                    </a>
+                  )}
+                  {project.privateSource && !project.githubUrl && (
+                    <span className="text-[var(--text-tertiary)]">Private source</span>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative aspect-square w-full max-w-md border border-[var(--border)] bg-[var(--surface-1)]">
+                <div className="absolute inset-0 bg-[linear-gradient(var(--grid-color)_1px,transparent_1px),linear-gradient(90deg,var(--grid-color)_1px,transparent_1px)] bg-[size:28px_28px]" />
+                <div className="relative z-10 h-full w-full p-4">
+                  <ArchitectureDiagram projectIndex={originalIndex} project={project} />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

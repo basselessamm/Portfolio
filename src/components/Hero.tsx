@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { IDENTITY as DEFAULT_IDENTITY, INTRO as DEFAULT_INTRO, IdentityData, IntroData } from "@/lib/data";
+import RequestPath from "./RequestPath";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -19,21 +20,12 @@ export default function Hero({
     offset: ["start start", "end start"],
   });
 
-  const [activeStep, setActiveStep] = useState(0);
-
   // The room moves slower than the page: the screen the site is built on.
   const yShot = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const scaleShot = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const yText = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const opacityText = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
-  const pipelineSteps = [
-    { name: "HTTP Request", detail: "POST /api/v1/orders", tag: "GATEWAY" },
-    { name: "RBAC & Validation", detail: "FormRequest & JWT Guard", tag: "SECURITY" },
-    { name: "Application Service", detail: "CreateOrderUseCase", tag: "APPLICATION" },
-    { name: "Domain Aggregate", detail: "OrderEntity::calculateTotal()", tag: "DOMAIN" },
-    { name: "MySQL Persistence", detail: "PDO Prepared Transaction", tag: "INFRASTRUCTURE" },
-  ];
 
   return (
     <section
@@ -121,62 +113,14 @@ export default function Hero({
           </a>
         </motion.div>
 
-        {/* One request, five layers: the artifact, not a diagram of one. */}
+        {/* One request, five layers: the signature move, live. */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 0.6 }}
           className="mt-14 sm:mt-16 border-t border-white/10 pt-6"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/70">
-              Execution pipeline
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-              One request, five layers · no framework in the domain
-            </span>
-          </div>
-
-          <div className="mt-4 overflow-x-auto scrollbar-none -mx-6 px-6 sm:mx-0 sm:px-0">
-            <div className="flex gap-6 sm:gap-8 min-w-[560px] sm:min-w-0">
-              {pipelineSteps.map((step, idx) => {
-                const isSelected = activeStep === idx;
-                return (
-                  <button
-                    key={step.name}
-                    type="button"
-                    onClick={() => setActiveStep(idx)}
-                    onMouseEnter={() => setActiveStep(idx)}
-                    style={{ touchAction: "manipulation" }}
-                    className={`flex-1 min-w-[120px] text-left pb-3 border-b transition-colors duration-200 cursor-pointer ${
-                      isSelected ? "border-white" : "border-white/15 hover:border-white/40"
-                    }`}
-                  >
-                    <span
-                      className={`block font-mono text-[9px] uppercase tracking-[0.2em] mb-2 ${
-                        isSelected ? "text-white/70" : "text-white/30"
-                      }`}
-                    >
-                      L.{idx + 1} {step.tag}
-                    </span>
-                    <span
-                      className={`block text-[13px] font-semibold leading-tight ${
-                        isSelected ? "text-white" : "text-white/55"
-                      }`}
-                    >
-                      {step.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px] text-white/45">
-            <span className="text-white/75">{pipelineSteps[activeStep].tag}</span>
-            <span className="text-white/20">/</span>
-            <span className="text-white/70">{pipelineSteps[activeStep].detail}</span>
-          </div>
+          <RequestPath />
         </motion.div>
       </motion.div>
     </section>

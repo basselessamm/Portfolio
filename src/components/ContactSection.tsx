@@ -1,235 +1,82 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { IDENTITY as DEFAULT_IDENTITY, IdentityData } from "@/lib/data";
 
 export default function ContactSection({ identity = DEFAULT_IDENTITY }: { identity?: IdentityData }) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
+  const mailto = `mailto:${identity.email}?subject=${encodeURIComponent("Work with you")}`;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("submitting");
-    setErrorMsg("");
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        setStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
-      } else {
-        setStatus("error");
-        setErrorMsg(data.error || "Failed to send message.");
-      }
-    } catch {
-      setStatus("error");
-      setErrorMsg("Network error. Please try again later.");
-    }
-  };
+  const channels = [
+    { label: "Direct mail", value: identity.email, href: `mailto:${identity.email}` },
+    { label: "LinkedIn", value: "bassel-essam", href: identity.linkedin },
+    { label: "GitHub", value: identity.github.replace(/^https?:\/\/(www\.)?github\.com\//, ""), href: identity.github },
+    { label: "Phone", value: identity.phone, href: `tel:${identity.phone.replace(/\s/g, "")}` },
+  ].filter((c) => c.href);
 
   return (
-    <section id="contact" className="py-24 md:py-32 px-6 border-t border-[var(--border)] relative overflow-hidden bg-[var(--background)]">
-      <div className="max-w-5xl mx-auto relative z-10">
-        {/* Section header */}
+    <section id="contact" className="relative overflow-hidden bg-[var(--background)] border-t border-[var(--border)]">
+      <div className="max-w-6xl mx-auto px-6 py-24 md:py-32">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 lg:gap-20"
         >
-          <span className="text-xs font-mono tracking-widest uppercase text-[var(--accent)] block mb-3">
-            Contact
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            Let&apos;s build something.
-          </h2>
-          <p className="mt-4 text-[var(--text-secondary)] max-w-lg leading-relaxed text-sm">
-            Open to full-time backend roles and freelance work. Tell me what you need and I will reply with what it takes and what it costs.
-          </p>
-        </motion.div>
+          <div>
+            <span className="text-[10px] font-mono tracking-[0.24em] uppercase text-[var(--accent)] block mb-5">
+              Contact
+            </span>
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[0.95] text-[var(--text-primary)]">
+              Tell me what
+              <br />
+              has to work.
+            </h2>
+            <p className="mt-6 text-sm md:text-[15px] leading-relaxed text-[var(--text-secondary)] max-w-md">
+              Open to full-time backend roles and freelance work. Write a few lines about the
+              business and what the system has to keep correct, and I will reply with what it takes
+              and what it costs.
+            </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Direct channels grid */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3.5"
-          >
             <a
-              href={`mailto:${identity.email}`}
+              href={mailto}
               style={{ touchAction: "manipulation" }}
-              className="group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] hover:border-[var(--accent)]/50 transition-all duration-200 shadow-md active:scale-95"
+              className="group mt-9 inline-flex items-baseline gap-3 border-b border-[var(--accent)]/50 hover:border-[var(--accent)] pb-2 transition-colors"
             >
-              <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-[var(--accent)] block mb-1">
-                Direct Mail
-              </span>
-              <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors break-all line-clamp-1">
+              <span className="text-lg md:text-2xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors break-all">
                 {identity.email}
               </span>
+              <span className="font-mono text-[11px] text-[var(--accent)]">↗</span>
             </a>
+            <span className="mt-3 block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              Opens your mail app · replies within a day
+            </span>
+          </div>
 
-            <a
-              href={identity.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ touchAction: "manipulation" }}
-              className="group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] hover:border-[var(--accent-cyan)]/50 transition-all duration-200 shadow-md active:scale-95"
-            >
-              <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-[var(--accent-cyan)] block mb-1">
-                LinkedIn Profile
-              </span>
-              <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors truncate block">
-                {identity.name}
-              </span>
-            </a>
+          <div className="lg:pt-14">
+            {channels.map((c) => (
+              <a
+                key={c.label}
+                href={c.href}
+                target={c.href.startsWith("http") ? "_blank" : undefined}
+                rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                style={{ touchAction: "manipulation" }}
+                className="group flex items-baseline justify-between gap-4 border-t border-[var(--border)] py-4 last:border-b transition-colors hover:border-[var(--text-primary)]/40"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-tertiary)]">
+                  {c.label}
+                </span>
+                <span className="text-xs md:text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
+                  {c.value}
+                </span>
+              </a>
+            ))}
 
-            <a
-              href={identity.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ touchAction: "manipulation" }}
-              className="group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] hover:border-[var(--accent)]/50 transition-all duration-200 shadow-md active:scale-95"
-            >
-              <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-[var(--text-tertiary)] block mb-1">
-                GitHub Repo
-              </span>
-              <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate block">
-                {identity.github ? identity.github.split("/").pop() : "GitHub"}
-              </span>
-            </a>
-
-            <a
-              href={`tel:${identity.phone.replace(/\s/g, "")}`}
-              style={{ touchAction: "manipulation" }}
-              className="group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] hover:border-[var(--accent)]/50 transition-all duration-200 shadow-md active:scale-95"
-            >
-              <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-[var(--accent)] block mb-1">
-                Direct Line
-              </span>
-              <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate block">
-                {identity.phone}
-              </span>
-            </a>
-          </motion.div>
-
-          {/* Direct Interactive Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-7 border border-[var(--border)] p-5 sm:p-8 rounded-2xl bg-[var(--surface-1)] backdrop-blur-xl shadow-2xl"
-          >
-            <h3 className="text-base sm:text-lg font-mono font-bold mb-5 sm:mb-6 text-[var(--text-primary)]">
-              Send a message
-            </h3>
-
-            {status === "success" ? (
-              <div className="p-6 border border-[var(--accent)]/30 bg-[var(--accent)]/10 rounded-xl text-[var(--accent)]">
-                <h4 className="font-bold text-base mb-2">Message sent.</h4>
-                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                  Thank you for reaching out. Your message has been logged and I will review and reply shortly.
-                </p>
-                <button
-                  onClick={() => setStatus("idle")}
-                  className="mt-4 text-xs font-mono uppercase underline text-[var(--accent)] cursor-pointer"
-                >
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {status === "error" && (
-                  <div className="p-3 border border-red-500/30 bg-red-500/10 rounded-xl text-red-400 text-xs font-mono">
-                    {errorMsg}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[10px] font-mono text-[var(--text-tertiary)] uppercase tracking-wider mb-2">
-                      Sender Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Your name"
-                      className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-mono text-[var(--text-tertiary)] uppercase tracking-wider mb-2">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="you@example.com"
-                      className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] font-mono text-[var(--text-tertiary)] uppercase tracking-wider mb-2">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="What is this about?"
-                    className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[10px] font-mono text-[var(--text-tertiary)] uppercase tracking-wider mb-2">
-                    Message *
-                  </label>
-                  <textarea
-                    required
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="A few lines about the work."
-                    className="w-full bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--text-primary)] p-3 rounded-xl text-[16px] sm:text-xs font-mono outline-none transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  style={{ touchAction: "manipulation" }}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[var(--accent)] text-[#080a0f] font-mono font-bold text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all duration-200 disabled:opacity-50 cursor-pointer shadow-md"
-                >
-                  {status === "submitting" ? "Sending..." : "Send message →"}
-                </button>
-              </form>
-            )}
-          </motion.div>
-        </div>
+            <p className="mt-8 text-xs leading-relaxed text-[var(--text-tertiary)] max-w-sm">
+              Based in Egypt, working with teams anywhere. Arabic and English.
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
