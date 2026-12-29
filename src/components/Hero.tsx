@@ -39,13 +39,13 @@ export default function Hero({
         <img
           src="/shots/biggym.webp"
           alt="Big GYM dashboard, the system Bassel sells to gyms"
-          className="w-full h-full object-cover object-top opacity-[0.72]"
+          className="w-full h-full object-cover object-top opacity-[0.6]"
         />
       </motion.div>
 
       {/* Scrim: dark from the bottom, so the type sits on the room, not on a card. */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#07080A] via-[#07080A]/72 to-[#07080A]/10" />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#07080A]/85 via-[#07080A]/20 to-transparent" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#07080A] via-[#07080A]/80 to-[#07080A]/55" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#07080A]/92 via-[#07080A]/40 to-transparent" />
 
       <motion.div
         style={{ y: yText, opacity: opacityText }}
