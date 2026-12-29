@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 02 — Control room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090A;
+    --panel:#0D0F10;
+    --ink:#ECEDEA;
+    --body:#A7ACA8;
+    --muted:#787E7A;
+    --green:#79D2A6;
+    --amber:#E8B45F;
+    --rule:rgba(255,255,255,.11);
+    --rule-soft:rgba(255,255,255,.06);
+    --mono:"JetBrains Mono",monospace;
+    --sans:"Inter Tight",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg)}
+  body{color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 48px}
+
+  /* top bar */
+  .bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 48px;border-bottom:1px solid var(--rule-soft);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    position:relative;z-index:5;
+  }
+  .bar b{color:var(--ink);font-weight:500;letter-spacing:.12em}
+  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 3px rgba(121,210,166,.14)}
+
+  /* hero */
+  .hero{position:relative;padding:64px 0 0;text-align:center}
+  .glow{
+    position:absolute;left:50%;top:-120px;width:1100px;height:760px;transform:translateX(-50%);
+    background:
+      radial-gradient(46% 40% at 32% 46%, rgba(121,210,166,.17), transparent 70%),
+      radial-gradient(40% 34% at 68% 40%, rgba(232,180,95,.13), transparent 72%);
+    filter:blur(10px);pointer-events:none;
+  }
+  .kicker{
+    position:relative;font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 26px;
+  }
+  h1{
+    position:relative;font-weight:400;font-size:clamp(46px,6.4vw,96px);line-height:.95;letter-spacing:-.035em;
+    margin:0 auto 22px;max-width:15ch;
+  }
+  h1 span{color:var(--green)}
+  .lede{position:relative;font-size:17px;line-height:1.62;color:var(--body);margin:0 auto;max-width:58ch;font-weight:300}
+
+  /* stage */
+  .stage{
+    position:relative;margin:54px auto 0;max-width:1180px;padding:0 48px;
+    perspective:1700px;perspective-origin:50% 30%;
+  }
+  .browser{
+    position:relative;margin:0 auto;width:100%;border-radius:10px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.10);
+    background:#0A0C0C;
+    box-shadow:0 60px 90px -50px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6), 0 30px 80px -40px rgba(121,210,166,.18);
+    transform:rotateX(6deg) rotateY(-2.5deg) rotateZ(-.3deg);
+    transform-style:preserve-3d;
+  }
+  .chrome{
+    display:flex;align-items:center;gap:14px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.07);
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#8D938E;
+  }
+  .chrome i{width:6px;height:6px;border-radius:50%;background:#3A3F3C;display:block}
+  .chrome .url{margin-left:6px;color:#9AA09B}
+  .browser img{width:100%}
+
+  .phone{
+    position:absolute;left:18px;bottom:-64px;width:158px;z-index:3;
+    border-radius:24px;padding:6px;background:#15181A;border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 40px 70px -30px rgba(0,0,0,.95);
+    transform:rotate(-3.4deg);
+  }
+  .phone img{border-radius:18px;width:100%}
+  .stage-note{
+    position:relative;max-width:1180px;margin:44px auto 0;padding:0 48px;
+    display:flex;justify-content:flex-end;align-items:baseline;gap:20px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#6E746F;
+  }
+  .stage-note em{font-style:normal;color:#9AA09B}
+
+  /* stat strip */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    max-width:1180px;margin:92px auto 0;padding:0 48px;border-top:1px solid var(--rule-soft);
+  }
+  .stats div{padding:22px 26px 0;border-left:1px solid var(--rule-soft)}
+  .stats div:first-child{border-left:0;padding-left:0}
+  .stats b{display:block;font-size:30px;font-weight:400;letter-spacing:-.02em;line-height:1}
+  .stats b em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);margin-left:6px}
+  .stats span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px;line-height:1.6}
+
+  /* project */
+  .project{margin-top:96px;border-top:1px solid var(--rule-soft);padding:56px 0 80px;background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 40%)}
+  .phead{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:14px}
+  .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--green)}
+  .phead h2{font-size:clamp(32px,3.6vw,50px);font-weight:400;letter-spacing:-.03em;margin:0}
+  .phead p{margin:0;color:var(--body);font-size:16px;font-weight:300;max-width:52ch;line-height:1.6}
+  .plates{display:grid;grid-template-columns:2.6fr .9fr;gap:34px;margin:34px 0 40px;align-items:start}
+  .plates figure{margin:0}
+  .plates img{border:1px solid var(--rule);border-radius:8px;width:100%}
+  .ph{display:flex;flex-direction:column;align-items:center;padding-top:6px}
+  .ph .dev{width:176px;padding:6px;background:#15181A;border:1px solid rgba(255,255,255,.13);border-radius:22px;box-shadow:0 30px 54px -30px rgba(0,0,0,.95)}
+  .ph .dev img{border:0;border-radius:16px;display:block;width:100%}
+  .cap{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:12px;line-height:1.7}
+  .cap b{color:var(--ink);font-weight:500}
+  .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule)}
+  .rows div{padding:24px 26px 0;border-left:1px solid var(--rule-soft)}
+  .rows div:first-child{border-left:0;padding-left:0}
+  .rows h3{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 12px;font-weight:500}
+  .rows p{margin:0;font-size:14.5px;line-height:1.68;color:var(--body);font-weight:300}
+  .note{margin-top:38px;border-left:1px solid var(--amber);padding-left:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#C9B48F;line-height:1.9}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    .bar{padding:15px 20px;font-size:9px;letter-spacing:.14em}
+    .hero{padding:38px 0 0}
+    h1{font-size:clamp(40px,10.5vw,54px);max-width:12ch;letter-spacing:-.03em}
+    .kicker{font-size:9px;letter-spacing:.2em;margin-bottom:18px}
+    .lede{font-size:15px;max-width:34ch}
+    .stage{margin-top:34px;padding:0 20px;perspective:none}
+    .browser{transform:none;border-radius:8px;box-shadow:0 30px 50px -30px rgba(0,0,0,.9)}
+    .chrome{font-size:8.5px;padding:7px 10px;gap:9px}
+    .phone{position:relative;left:auto;bottom:auto;width:40%;margin:-30px 0 0 10px;transform:rotate(-3deg);z-index:3}
+    .stage-note{display:none}
+    .stats{grid-template-columns:1fr;margin-top:44px;padding:0 20px;border-top:1px solid var(--rule-soft)}
+    .stats div{padding:16px 0 0;border-left:0;border-top:1px solid var(--rule-soft)}
+    .stats div:first-child{border-top:0}
+    .stats b{font-size:24px}
+    .project{margin-top:48px;padding:34px 0 44px}
+    .phead{gap:10px;margin-bottom:10px}
+    .phead h2{font-size:30px}
+    .phead p{font-size:14.5px}
+    .plates{grid-template-columns:1fr;gap:22px;margin:22px 0 26px}
+    .ph .dev{width:186px}
+    .rows{grid-template-columns:1fr}
+    .rows div{padding:16px 0 0;border-left:0;border-top:1px solid var(--rule-soft)}
+    .rows div:first-child{border-top:0}
+    .rows p{font-size:14px}
+    .note{font-size:9.5px;margin-top:24px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span><b>Bassel Essam</b></span>
+  <span><span class="dot"></span>Four systems online</span>
+  <span>Egypt</span>
+</div>
+
+<section class="hero">
+  <div class="glow"></div>
+  <p class="kicker">Tills · Ledgers · Dashboards</p>
+  <h1>Open for <span>business.</span></h1>
+  <p class="lede">I build the software small businesses stand behind all day. Four of these are open on someone's screen right now — a gym desk, a clothing store, a shop's installment book.</p>
+
+  <div class="stage">
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><span class="url">biggym.site.je — لوحة التحكم</span></div>
+      <picture>
+        <source media="(max-width:900px)" srcset="/shots/directions/gym-desk-390.webp">
+        <img src="/shots/directions/gym-desk-1440.webp" alt="Big GYM dashboard" width="1440" height="900">
+      </picture>
+    </div>
+    <div class="phone"><img src="/shots/directions/kba-390.webp" alt="KBA store on a phone" width="390" height="844"></div>
+  </div>
+
+  <div class="stage-note"><span><em>biggym.site.je</em> · <em>kbafashion.rf.gd</em></span><span>Both open, right now</span></div>
+
+  <div class="stats">
+    <div><b>12,530<em>EGP</em></b><span>Collected at a gym this month</span></div>
+    <div><b>65<em>devices</em></b><span>Tracked one by one, by IMEI</span></div>
+    <div><b>3,000<em>EGP</em></b><span>Where delivery turns free, store live</span></div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="wrap">
+    <div class="phead">
+      <span class="num">01</span>
+      <h2>Big GYM</h2>
+      <p>A gym system I build and sell to gyms in Egypt. The desk takes the money; the owner watches it arrive.</p>
+    </div>
+
+    <div class="plates">
+      <figure>
+        <picture>
+          <source media="(max-width:900px)" srcset="/shots/directions/gym-till-390.webp">
+          <img src="/shots/directions/gym-till-1440.webp" alt="The till" width="1440" height="900">
+        </picture>
+        <div class="cap"><b>The till</b> — products, stock, one tap to sell</div>
+      </figure>
+      <figure class="ph">
+        <div class="dev"><img src="/shots/directions/gym-desk-390.webp" alt="Owner dashboard on a phone" width="390" height="844"></div>
+        <div class="cap"><b>The owner's screen</b> — what came in, who is late, who trained</div>
+      </figure>
+    </div>
+
+    <div class="rows">
+      <div>
+        <h3>The money</h3>
+        <p>A renewal, an installment and a till payment all land in one ledger, so the day's total matches the cash in the drawer at closing.</p>
+      </div>
+      <div>
+        <h3>The handover</h3>
+        <p>Expected cash against counted cash, checked before the next shift opens. Nothing leaves the building unaccounted for.</p>
+      </div>
+      <div>
+        <h3>The proof</h3>
+        <p>A demo account with a full gym inside it, so an owner can walk every screen before paying for anything.</p>
+      </div>
+    </div>
+
+    <p class="note">Next — the clothing store, then the installment book</p>
+  </div>
+</section>
+
+</body>
+</html>
