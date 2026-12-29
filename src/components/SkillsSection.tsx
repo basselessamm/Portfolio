@@ -51,7 +51,7 @@ export default function SkillsSection({
               Skills
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
-              Where each tool has actually run
+              Where each tool has run
             </h2>
             <p className="mt-4 text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-tertiary)]">
               {active
@@ -73,7 +73,7 @@ export default function SkillsSection({
                   <span>{cat.label}</span>
                   <span className="text-[var(--text-tertiary)] tabular-nums">{cat.items.length}</span>
                 </h3>
-                <ul className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <ul className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
                   {cat.items.map((skill) => {
                     const on = active === skill;
                     return (
@@ -115,7 +115,7 @@ export default function SkillsSection({
               </span>
             </div>
 
-            <ul className="max-h-[26rem] overflow-y-auto">
+            <ul className="max-h-none">
               {projects.map((project) => {
                 const on = uses(project.stack);
                 return (
