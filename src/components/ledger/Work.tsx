@@ -5,7 +5,7 @@ import { systems } from "@/data/work";
 type Hover = { id: string; x: number; y: number };
 
 export default function Work() {
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(systems[0]?.id ?? null);
   const [hover, setHover] = useState<Hover | null>(null);
 
   useEffect(() => {
