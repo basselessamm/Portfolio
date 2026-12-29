@@ -84,7 +84,7 @@ export default function Home() {
           </figure>
           <figure className="fig">
             <div className="frame"><img src="/shots/ledger/gym-till-390.webp" alt="Big GYM till on a phone" /></div>
-            <figcaption className="cap"><span>Fig. 03 — The till</span><span>390</span></figcaption>
+            <figcaption className="cap"><span>Fig. 03 — Till</span><span>390</span></figcaption>
           </figure>
         </div>
       </div>

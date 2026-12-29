@@ -197,3 +197,5 @@ td.live::before{content:"";display:inline-block;width:5px;height:5px;border-radi
   .hero-phone{max-width:196px}
   .stmt-body .data{display:block}
 }
+.plates .fig:last-child .cap span:last-child{display:none}
+.plates .fig:last-child .cap{justify-content:flex-start}
