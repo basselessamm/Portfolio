@@ -86,11 +86,6 @@ export const systems: System[] = [
 
 export const alsoShipped = [
   {
-    name: "OncoRepurposeAI",
-    meta: "Flutter · 13 screens · 19 data models",
-    url: "https://github.com/basselessamm/oncoapp",
-  },
-  {
     name: "GymForge",
     meta: "Flutter · 9 screens",
     url: "https://github.com/basselessamm/gym-workout",
