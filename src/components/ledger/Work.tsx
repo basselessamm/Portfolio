@@ -19,6 +19,8 @@ export default function Work() {
       }, 60);
     };
     window.addEventListener("open-system", handler);
+    const wanted = new URLSearchParams(window.location.search).get("open");
+    if (wanted) setOpen(wanted);
     return () => window.removeEventListener("open-system", handler);
   }, []);
 
@@ -38,8 +40,12 @@ export default function Work() {
                 aria-expanded={isOpen}
                 aria-controls={`panel-${s.id}`}
                 onClick={() => setOpen(isOpen ? null : s.id)}
-                onMouseEnter={(e) => setHover({ id: s.id, x: e.clientX, y: e.clientY })}
-                onMouseMove={(e) => setHover({ id: s.id, x: e.clientX, y: e.clientY })}
+                onMouseEnter={(e) =>
+                  !isOpen && setHover({ id: s.id, x: e.clientX, y: e.clientY })
+                }
+                onMouseMove={(e) =>
+                  !isOpen && setHover({ id: s.id, x: e.clientX, y: e.clientY })
+                }
                 onMouseLeave={() => setHover(null)}
                 onFocus={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
