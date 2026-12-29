@@ -44,7 +44,7 @@ export default function Hero({
       </motion.div>
 
       {/* Scrim: dark from the bottom, so the type sits on the room, not on a card. */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#07080A] via-[#07080A]/80 to-[#07080A]/55" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#07080A] via-[#07080A]/80 to-[#07080A]/78" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#07080A]/92 via-[#07080A]/40 to-transparent" />
 
       <motion.div
