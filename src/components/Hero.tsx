@@ -39,7 +39,7 @@ export default function Hero({
         <img
           src="/shots/biggym.webp"
           alt="Big GYM dashboard, the system Bassel sells to gyms"
-          className="w-full h-full object-cover object-top opacity-[0.46] sm:opacity-[0.6]"
+          className="w-full h-full object-cover object-top opacity-[0.55] sm:opacity-[0.6]"
         />
       </motion.div>
 
@@ -47,7 +47,7 @@ export default function Hero({
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#07080A] via-[#07080A]/78 to-[#07080A]/94" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#07080A]/92 via-[#07080A]/40 to-transparent" />
       {/* Phone: the type runs the full width, so the room behind it goes quieter than on a desktop. */}
-      <div className="absolute inset-0 z-[1] sm:hidden bg-gradient-to-t from-[#07080A] via-[#07080A]/92 to-[#07080A]/48" />
+      <div className="absolute inset-0 z-[1] sm:hidden bg-gradient-to-t from-[#07080A] via-[#07080A]/90 to-[#07080A]/40" />
 
       <motion.div
         style={{ y: yText, opacity: opacityText }}
