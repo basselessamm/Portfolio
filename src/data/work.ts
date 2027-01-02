@@ -23,7 +23,7 @@ export const systems: System[] = [
     screens: 3,
     status: "Live",
     url: "https://biggym.site.je",
-    shot: "/shots/ledger/gym-desk.webp",
+    shot: "/shots/ledger/gym-desk-v2.webp",
     cap: "The owner's screen, December",
     problem:
       "A gym's day lived in a paper book: who paid, who is late, and what the till sold.",
