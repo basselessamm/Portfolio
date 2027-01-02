@@ -17,8 +17,8 @@ export type System = {
 export const systems: System[] = [
   {
     id: "big-gym",
-    name: "Big GYM",
-    kind: "Gym desk: memberships, renewals, the till, the shift handover",
+    name: "Gym desk",
+    kind: "Memberships, renewals, the till, the shift handover",
     type: "SaaS · POS",
     screens: 3,
     status: "Live",
@@ -51,8 +51,8 @@ export const systems: System[] = [
   },
   {
     id: "kba-store",
-    name: "KBA store",
-    kind: "An online clothing store the owner runs herself",
+    name: "Clothing store",
+    kind: "An online store the owner runs herself",
     type: "Store · Web",
     screens: 4,
     status: "Live",
@@ -68,8 +68,8 @@ export const systems: System[] = [
   },
   {
     id: "showroom",
-    name: "DriveForm showroom",
-    kind: "A car showroom page built to end in a visit",
+    name: "Car showroom",
+    kind: "A page built to end in a visit",
     type: "Showroom · Web",
     screens: 4,
     status: "Live",
@@ -86,7 +86,7 @@ export const systems: System[] = [
 
 export const alsoShipped = [
   {
-    name: "GymForge",
+    name: "Workout app",
     meta: "Flutter · 9 screens",
     url: "https://github.com/basselessamm/gym-workout",
   },
