@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How I built this site — Bassel Essam",
+  title: "How I built this site · Bassel Essam",
   description: "The stack behind this page, and why each part is there.",
 };
 
@@ -36,9 +36,9 @@ export default function HowIBuiltThis() {
 
         <h2>The type</h2>
         <ul>
-          <li>Inter Tight — the name, the headings, the reading text.</li>
-          <li>Fraunces — the project names in the table, nothing else.</li>
-          <li>JetBrains Mono — labels, figures and dates, with tabular numbers so columns line up.</li>
+          <li>Inter Tight: the name, the headings, the reading text.</li>
+          <li>Fraunces: the project names in the table, nothing else.</li>
+          <li>JetBrains Mono: labels, figures and dates, with tabular numbers so columns line up.</li>
         </ul>
 
         <h2>The screens</h2>

@@ -3,7 +3,7 @@ import "./globals.css";
 import "./ledger.css";
 
 export const metadata: Metadata = {
-  title: "Bassel Essam — Web systems for shops",
+  title: "Bassel Essam · Web systems for shops",
   description:
     "Web systems for small businesses in Egypt: a gym desk, a clothing store, a phone shop's installment book, a car showroom.",
   keywords: [
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Laravel",
   ],
   openGraph: {
-    title: "Bassel Essam — Web systems for shops",
+    title: "Bassel Essam · Web systems for shops",
     description:
       "A gym desk, a clothing store, a phone shop's installment book, a car showroom.",
     type: "website",

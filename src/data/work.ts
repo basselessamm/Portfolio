@@ -18,7 +18,7 @@ export const systems: System[] = [
   {
     id: "big-gym",
     name: "Big GYM",
-    kind: "Gym desk — memberships, renewals, the till, the shift handover",
+    kind: "Gym desk: memberships, renewals, the till, the shift handover",
     type: "SaaS · POS",
     screens: 3,
     status: "Live",
