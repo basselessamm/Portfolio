@@ -3,6 +3,7 @@ import Work from "@/components/ledger/Work";
 import Palette from "@/components/ledger/Palette";
 import Clock from "@/components/ledger/Clock";
 import { alsoShipped, stats } from "@/data/work";
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 
 export default function Home() {
   return (
@@ -85,17 +86,17 @@ export default function Home() {
           <h2>Contact</h2>
           <div className="contact-grid">
             <div>
-              <a className="mail" href="mailto:baselessam550@gmail.com">
-                baselessam550@gmail.com
+              <a className="mail" href={`mailto:${EMAIL}`}>
+                {EMAIL}
               </a>
               <p className="lede" style={{ marginTop: 16 }}>
                 Tell me what the shop does. One sentence is enough to start.
               </p>
             </div>
             <div className="links">
-              <a className="link" href="tel:+201212301635">
+              <a className="link" href={`tel:${PHONE_TEL}`}>
                 <span>Phone</span>
-                <b>+20 1212301635</b>
+                <b>{PHONE_DISPLAY}</b>
               </a>
               <a
                 className="link"
@@ -137,13 +138,13 @@ export default function Home() {
           <div className="cell">
             <div className="mono k">Email</div>
             <div className="v">
-              <a href="mailto:baselessam550@gmail.com">baselessam550@gmail.com</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </div>
           </div>
           <div className="cell">
             <div className="mono k">Phone</div>
             <div className="v">
-              <a href="tel:+201212301635">+20 1212301635</a>
+              <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
             </div>
           </div>
           <div className="cell">
